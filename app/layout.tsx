@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import localFont from "next/font/local"
 import { moonglade as moongladeLocal } from "@/app/fonts/moonglade"
 import "./globals.css"
 import { ConditionalWhatsapp } from "@/components/conditional-whatsapp"
@@ -13,11 +13,15 @@ import { Toaster } from "@/components/ui/toaster"
 // Use local Moonglade font files (Light 300, Regular 400, Bold 700)
 const moonglade = moongladeLocal
 
-const helveticaNeue = Inter({
-  subsets: ["latin"],
+// Inter auto-alojada (antes next/font/google, que falla en build al descargar de Google Fonts)
+const helveticaNeue = localFont({
+  src: [
+    { path: "./fonts/inter/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/inter/inter-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-helvetica-neue",
-  weight: ["400", "500", "600"],
 })
 
 export async function generateMetadata(): Promise<Metadata> {
