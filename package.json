@@ -10,6 +10,7 @@
     "start": "next start",
     "seed:site": "node -r ts-node/register scripts/seed-site-settings.ts",
     "seed:header": "node -r ts-node/register scripts/seed-header.ts",
+    "blog:replace": "NODE_ENV=production npx --yes tsx@4.19.2 scripts/replace-blog-posts.ts",
     "db:init-remote": "node -r ts-node/register/transpile-only -r tsconfig-paths/register scripts/init-remote-schema.ts",
     "db:migrate:sqlite-to-turso": "node scripts/migrate-sqlite-to-turso.cjs"
   },
