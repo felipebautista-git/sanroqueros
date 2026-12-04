@@ -1,5 +1,6 @@
 // Reemplaza TODOS los posts del blog por los de scripts/blog-posts-data.ts.
-// Antes de borrar guarda un respaldo JSON en docs/blog-backup/.
+// Guarda un respaldo JSON en docs/blog-backup/, crea los nuevos y solo al final
+// borra los antiguos (si algo falla, el blog anterior sigue publicado).
 // Uso:  npm run blog:replace            (borra y crea)
 //       npm run blog:replace -- --dry   (solo muestra lo que haría)
 // Necesita TURSO_DATABASE_URL, TURSO_AUTH_TOKEN y PAYLOAD_SECRET (en .env o en el entorno).
@@ -62,38 +63,54 @@ async function run() {
   const { posts } = await import(dataPath)
   const payload: any = await getPayload({ config })
 
-  const existing: any = await payload.find({ collection: 'posts', limit: 1000, depth: 0, overrideAccess: true })
+  // 1) Leer TODOS los posts actuales (paginando)
+  const existing: any[] = []
+  for (let page = 1; ; page++) {
+    const res: any = await payload.find({ collection: 'posts', limit: 100, page, depth: 0, overrideAccess: true })
+    existing.push(...res.docs)
+    if (!res.hasNextPage) break
+  }
+
+  // 2) Respaldo con nombre único; nunca sobrescribe uno anterior
   const backupDir = path.resolve(process.cwd(), 'docs/blog-backup')
   fs.mkdirSync(backupDir, { recursive: true })
-  const backupFile = path.join(backupDir, `posts-before-replace-${new Date().toISOString().slice(0, 10)}.json`)
-  fs.writeFileSync(backupFile, JSON.stringify(existing.docs, null, 2))
-  console.log(`Respaldo de ${existing.docs.length} posts en ${backupFile}`)
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+  const backupFile = path.join(backupDir, `posts-before-replace-${stamp}${dry ? '-dry' : ''}.json`)
+  fs.writeFileSync(backupFile, JSON.stringify(existing, null, 2), { flag: 'wx' })
+  console.log(`Respaldo de ${existing.length} posts en ${backupFile}`)
 
+  const newSlugs = new Set(posts.map((p: any) => p.slug))
+  const toDelete = existing.filter((p) => !newSlugs.has(p.slug))
   if (dry) {
-    console.log('Se borrarían:', existing.docs.map((p: any) => p.slug))
-    console.log('Se crearían:', posts.map((p: any) => p.slug))
+    console.log('Se crearían o actualizarían:', [...newSlugs])
+    console.log('Se borrarían después:', toDelete.map((p) => p.slug))
     process.exit(0)
   }
 
-  for (const p of existing.docs) {
-    await payload.delete({ collection: 'posts', id: p.id, overrideAccess: true })
-    console.log('Borrado:', p.slug)
-  }
-
+  // 3) Crear (o actualizar si el slug ya existe) ANTES de borrar nada.
+  //    Si algo falla aquí, los posts antiguos siguen publicados.
   for (const p of posts) {
     const { blocks, imageUrl, imageAlt, ...rest } = p
-    await payload.create({
-      collection: 'posts',
-      overrideAccess: true,
-      data: {
-        ...(rest as any),
-        content: toLexical(blocks),
-        mainImage: { imageUrl, alt: imageAlt },
-        views: 0,
-        published: true,
-      },
-    })
-    console.log('Creado:', p.slug)
+    const data = {
+      ...(rest as any),
+      content: toLexical(blocks),
+      mainImage: { imageUrl, alt: imageAlt },
+      published: true,
+    }
+    const same = existing.find((e) => e.slug === p.slug)
+    if (same) {
+      await payload.update({ collection: 'posts', id: same.id, data, overrideAccess: true })
+      console.log('Actualizado:', p.slug)
+    } else {
+      await payload.create({ collection: 'posts', data: { ...data, views: 0 }, overrideAccess: true })
+      console.log('Creado:', p.slug)
+    }
+  }
+
+  // 4) Solo cuando todos los nuevos quedaron bien, borrar los antiguos
+  for (const p of toDelete) {
+    await payload.delete({ collection: 'posts', id: p.id, overrideAccess: true })
+    console.log('Borrado:', p.slug)
   }
   process.exit(0)
 }
