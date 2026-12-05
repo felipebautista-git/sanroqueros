@@ -1,6 +1,5 @@
 import { Header } from "@/components/header"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Calendar, Clock, ArrowLeft, Eye } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
@@ -10,6 +9,7 @@ import { RichText } from "@/components/rich-text"
 import { getPayload } from "payload"
 import config from "@/payload.config"
 import { ShareButton } from "@/components/share-button"
+import { getSiteSettings } from "@/lib/site-settings"
 
 async function getPost(slug: string) {
   try {
@@ -25,6 +25,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const { slug } = await params
   const post = await getPost(slug)
   if (!post) notFound()
+
+  let whatsappUrl: string | undefined
+  try {
+    const settings: any = await getSiteSettings()
+    const wa = (settings?.whatsapps || []).find((w: any) => w?.principal) || settings?.whatsapps?.[0]
+    const numero = String(wa?.numero || "573123114435").replace(/\D/g, "")
+    const texto = encodeURIComponent(`¡Hola SanRoque! Leí el artículo "${post.title}" y quiero agendar una cita para mi mascota.`)
+    whatsappUrl = `https://wa.me/${numero}?text=${texto}`
+  } catch {
+    whatsappUrl = undefined
+  }
 
   return (
     <main className="min-h-screen bg-black">
@@ -94,13 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <section className="py-8 bg-black">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Card className="bg-gray-900 border-gray-800">
-              <CardContent className="p-8 lg:p-12">
-                {post.content?.root ? (
-                  <RichText value={post.content} />
-                ) : null}
-              </CardContent>
-            </Card>
+            {post.content?.root ? <RichText value={post.content} whatsappUrl={whatsappUrl} /> : null}
           </div>
         </div>
       </section>
