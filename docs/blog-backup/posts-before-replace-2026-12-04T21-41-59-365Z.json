@@ -1,0 +1,44 @@
+[
+  {
+    "id": 2,
+    "title": "Beneficios del Grooming Profesional que No Conocías",
+    "slug": "beneficios-grooming-profesional",
+    "excerpt": "El grooming va más allá de la estética. Conoce cómo puede mejorar la salud y bienestar de tu mascota.",
+    "content": null,
+    "mainImage": {
+      "file": null,
+      "imageUrl": null,
+      "alt": null
+    },
+    "category": "Grooming",
+    "author": "Ana Rodríguez",
+    "date": "2025-01-10T00:00:00.000Z",
+    "readTime": "6 min",
+    "views": 0,
+    "featured": false,
+    "published": true,
+    "updatedAt": "2025-09-05T04:08:03.037Z",
+    "createdAt": "2025-09-05T02:58:03.760Z"
+  },
+  {
+    "id": 1,
+    "title": "Guía Completa: Cuidado Básico para Perros y Gatos",
+    "slug": "cuidado-basico-perros-gatos",
+    "excerpt": "Descubre los fundamentos esenciales para mantener a tu mascota feliz y saludable. Desde alimentación hasta ejercicio diario.",
+    "content": null,
+    "mainImage": {
+      "file": null,
+      "imageUrl": null,
+      "alt": null
+    },
+    "category": "Cuidado Básico",
+    "author": "Dr. María González",
+    "date": "2025-01-15T00:00:00.000Z",
+    "readTime": "8 min",
+    "views": 0,
+    "featured": true,
+    "published": true,
+    "updatedAt": "2025-09-05T03:56:15.104Z",
+    "createdAt": "2025-09-05T02:58:03.742Z"
+  }
+]

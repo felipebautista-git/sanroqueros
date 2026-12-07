@@ -10,6 +10,7 @@
     "start": "next start",
     "seed:site": "node -r ts-node/register scripts/seed-site-settings.ts",
     "seed:header": "node -r ts-node/register scripts/seed-header.ts",
+    "blog:replace": "NODE_ENV=production tsx scripts/replace-blog-posts.ts",
     "db:init-remote": "node -r ts-node/register/transpile-only -r tsconfig-paths/register scripts/init-remote-schema.ts",
     "db:migrate:sqlite-to-turso": "node scripts/migrate-sqlite-to-turso.cjs"
   },
@@ -94,6 +95,7 @@
     "tailwindcss": "^4.1.9",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
+    "tsx": "4.19.2",
     "tw-animate-css": "1.3.3",
     "typescript": "^5"
   }
