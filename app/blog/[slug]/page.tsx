@@ -1,6 +1,6 @@
 import { Header } from "@/components/header"
 import { Button } from "@/components/ui/button"
-import { Calendar, Clock, ArrowLeft, Eye } from "lucide-react"
+import { Calendar, Clock, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
@@ -63,10 +63,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div className="flex items-center gap-1">
                   <Clock className="w-4 h-4" />
                   {post.readTime}
-                </div>
-                <div className="flex items-center gap-1">
-                  <Eye className="w-4 h-4" />
-                  {post.views || 0} vistas
                 </div>
               </div>
 

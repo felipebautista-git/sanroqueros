@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 import { Header } from "@/components/header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Calendar, Clock, ArrowRight, ExternalLink, User, Eye } from "lucide-react"
+import { Calendar, Clock, ArrowRight, ExternalLink, User } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useMemo, useState } from "react"
@@ -181,10 +181,6 @@ export default function BlogPage() {
                         </div>
                         <div>
                           <p className="text-white text-sm font-medium">{featuredPost.author}</p>
-                          <div className="flex items-center gap-1 text-gray-400 text-xs">
-                            <Eye className="w-3 h-3" />
-                            {featuredPost.views} vistas
-                          </div>
                         </div>
                       </div>
                       <Button asChild className="bg-brand-yellow hover:bg-yellow-400 text-black">
@@ -234,10 +230,6 @@ export default function BlogPage() {
                     <div className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {post.readTime}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Eye className="w-3 h-3" />
-                      {post.views}
                     </div>
                   </div>
                   <CardTitle className="text-lg font-bold text-white group-hover:text-brand-yellow transition-colors line-clamp-2">
