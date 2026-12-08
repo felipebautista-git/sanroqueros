@@ -8,6 +8,7 @@ import GlobalFetchLoader from "@/components/global-fetch-loader"
 import { Footer } from "@/components/footer"
 import { ConditionalFooter } from "@/components/conditional-footer"
 import { getSiteSettings } from "@/lib/site-settings"
+import { SITE_URL } from "@/lib/seo"
 import { Toaster } from "@/components/ui/toaster"
 
 // Use local Moonglade font files (Light 300, Regular 400, Bold 700)
@@ -26,7 +27,7 @@ const helveticaNeue = localFont({
 
 export async function generateMetadata(): Promise<Metadata> {
   // Base para URLs absolutas
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const baseUrl = SITE_URL
   // Leemos SiteSettings para favicon
   // Nota: getSiteSettings ya hace getPayload.findGlobal.
   let settings: any = null

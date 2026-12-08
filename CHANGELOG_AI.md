@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-08] - SEO diario: robots y sitemap corregidos, metadatos y canonical por página, LocalBusiness + FAQ en la home, BlogPosting, llms.txt (ver docs/seo-diario/2026-12-08.md)
+
 ## [2026-09-24] - Lanzamiento Nueva Sede y Nuevo Servicio OzoneGlow
 
 ### Agregado

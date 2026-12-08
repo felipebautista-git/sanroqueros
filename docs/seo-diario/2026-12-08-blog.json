@@ -1,0 +1,57 @@
+{
+  "title": "Viajar con tu perro o gato en vacaciones: cómo prepararlo (grooming, documentos y guacal)",
+  "slug": "viajar-con-mascotas-vacaciones-preparacion",
+  "excerpt": "Si sales de Bogotá estas vacaciones con tu perro o gato, prepáralo con tiempo: baño y uñas unos días antes, revisión veterinaria, documentos al día y un guacal al que ya esté acostumbrado.",
+  "category": "Consejos",
+  "author": "Equipo SanRoque",
+  "date": "2026-12-08T17:00:00.000Z",
+  "readTime": "6 min",
+  "featured": false,
+  "imageUrl": "/images/happy-dog-bath.webp",
+  "imageAlt": "Perro feliz después del baño en SanRoque, listo para salir de vacaciones",
+  "published": false,
+  "blocks": [
+    { "p": "**Respuesta corta:** si vas a viajar con tu mascota en diciembre, programa su baño, corte de uñas y cepillado entre 2 y 5 días antes de salir, llévala a revisión con su veterinario, confirma los requisitos de la aerolínea o del transporte y acostúmbrala al guacal desde ya. Para viajes fuera de Colombia, el trámite ante el ICA se hace con anticipación." },
+    { "h2": "¿Cuándo conviene hacerle el grooming antes del viaje?" },
+    { "p": "Lo ideal es que tu perro o gato llegue al viaje limpio, sin nudos y con las uñas cortas, pero sin el estrés de un baño el mismo día de salida. Agendar el grooming entre 2 y 5 días antes deja margen para que descanse y para que notes cualquier cambio en la piel antes de ponerse en camino." },
+    {
+      "ul": [
+        "**Baño completo:** sale con el pelo limpio y bien seco, algo clave si van a pasar horas en un guacal o en el carro.",
+        "**Cepillado y desenredo:** los nudos se aprietan con el roce del viaje y pueden irritar la piel.",
+        "**Corte de uñas:** reduce el riesgo de que se enganchen en la reja del guacal o en las sillas del carro.",
+        "**Limpieza de oídos:** sobre todo si el destino es de clima cálido y húmedo o va a nadar."
+      ]
+    },
+    { "h2": "¿Qué revisar con el veterinario antes de salir?" },
+    { "p": "Una visita previa al veterinario ayuda a confirmar que tu mascota está sana para viajar y que sus vacunas y desparasitación están al día. Pregúntale también por el control de pulgas y garrapatas si vas a tierra caliente, y por cómo manejar el mareo o la ansiedad en el trayecto. Cualquier medicamento o tranquilizante debe ser formulado por el veterinario: no lo des por tu cuenta." },
+    { "h2": "¿Qué documentos y requisitos pueden pedirte?" },
+    {
+      "ol": [
+        "**Vuelo nacional:** cada aerolínea fija sus propias reglas de peso, tamaño de guacal, razas permitidas y cupos por vuelo. Las razas braquicéfalas (bulldog, pug, persa, entre otras) suelen tener restricciones. Confírmalas al comprar el tiquete.",
+        "**Viaje al exterior:** el ICA expide el certificado de inspección sanitaria para la salida de mascotas, y cada país de destino tiene requisitos propios. Consulta la información vigente en ica.gov.co y en el consulado del destino con semanas de anticipación.",
+        "**Carro o bus:** lleva el carné de vacunas, una correa o arnés y verifica las condiciones de la empresa de transporte si no vas en carro propio."
+      ]
+    },
+    { "p": "Los requisitos cambian con frecuencia, así que la fuente final siempre es la aerolínea, el transportador y el ICA, no un artículo." },
+    { "h2": "¿Cómo acostumbrarlo al guacal y al trayecto?" },
+    {
+      "ul": [
+        "**Empieza con días de anticipación:** deja el guacal abierto en casa con su cobija y premios para que lo asocie con algo bueno.",
+        "**Viajes cortos de práctica:** unas vueltas en carro ayudan a que el trayecto largo no sea su primera experiencia.",
+        "**Comida ligera:** evita darle una comida abundante justo antes de salir; agua siempre disponible en las paradas.",
+        "**Nunca con la cabeza por la ventana:** en el carro, mejor en su guacal o con arnés y cinturón para mascotas.",
+        "**Gatos:** viajan más tranquilos en un guacal tapado con una cobija que huela a casa y con el menor ruido posible."
+      ]
+    },
+    { "h2": "¿Y si tu mascota se queda en Bogotá?" },
+    { "p": "Si no viaja con ustedes, organiza con tiempo quién la cuidará y deja por escrito su rutina de comida, paseos y medicamentos, además del contacto de su veterinario. Diciembre también es temporada de pólvora en Bogotá: un espacio tranquilo y cerrado en casa le ayuda a pasar mejor esas noches." },
+    { "h2": "Preguntas frecuentes" },
+    { "h3": "¿Cuántos días antes del viaje debo bañar a mi perro?" },
+    { "p": "Lo recomendable es bañarlo entre 2 y 5 días antes de salir. Así llega limpio y sin nudos, pero no carga el estrés del baño el mismo día del viaje. En SanRoque puedes agendar el servicio por WhatsApp; en diciembre la demanda sube, así que conviene reservar con anticipación." },
+    { "h3": "¿Puedo darle un tranquilizante a mi mascota para viajar?" },
+    { "p": "Solo si lo formula su veterinario. Algunos tranquilizantes no se recomiendan para viajes en avión ni para ciertas razas, y la dosis depende del peso y la salud de cada animal. Para la ansiedad leve, la práctica previa con el guacal y los viajes cortos suelen ayudar bastante." },
+    { "h3": "¿Qué necesito para viajar en avión con mi perro dentro de Colombia?" },
+    { "p": "Depende de la aerolínea: cada una define el peso máximo, el tipo de guacal, las razas aceptadas y si viaja en cabina o en bodega. Revisa esas condiciones antes de comprar el tiquete y lleva el carné de vacunas al día. Para salir del país, el trámite incluye el certificado del ICA." },
+    { "p": "Agenda el baño y grooming de tu mascota antes del viaje por WhatsApp al **+57 312 311 4435** o visítanos en la **Calle 118 #15-45, Bogotá**, de lunes a sábado de 8:00 a. m. a 6:00 p. m." }
+  ]
+}

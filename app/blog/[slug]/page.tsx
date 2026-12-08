@@ -10,6 +10,7 @@ import { getPayload } from "payload"
 import config from "@/payload.config"
 import { ShareButton } from "@/components/share-button"
 import { getSiteSettings } from "@/lib/site-settings"
+import { SITE_URL, jsonLdString } from "@/lib/seo"
 
 async function getPost(slug: string) {
   try {
@@ -24,7 +25,25 @@ async function getPost(slug: string) {
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const post = await getPost(slug)
-  if (!post) notFound()
+  // Los borradores (published: false) no se muestran en el sitio público
+  if (!post || post.published === false) notFound()
+
+  const postUrl = `${SITE_URL}/blog/${slug}`
+  const imageSrc = post.mainImage?.file?.url || post.mainImage?.imageUrl
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.updatedAt || post.date,
+    inLanguage: "es-CO",
+    mainEntityOfPage: postUrl,
+    url: postUrl,
+    image: imageSrc ? new URL(imageSrc, SITE_URL).toString() : undefined,
+    author: { "@type": "Organization", name: post.author || "Equipo SanRoque" },
+    publisher: { "@type": "Organization", name: "SANROQUE", url: SITE_URL },
+  }
 
   let whatsappUrl: string | undefined
   try {
@@ -39,6 +58,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <main className="min-h-screen bg-black">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(blogPostingJsonLd) }} />
       <Header />
 
       <section className="pt-32 pb-8 bg-black">
@@ -114,7 +134,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const baseUrl = SITE_URL
 
   const mediaUrl = (src: any): string | undefined => {
     const filename = src?.file?.url || src?.imageUrl || src?.url || src?.filename
@@ -130,6 +150,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${slug}` },
+    ...(post?.published === false ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title,
       description,

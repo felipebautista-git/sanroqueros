@@ -13,10 +13,18 @@ import { ClientsSection } from "@/components/clients-section"
 import { StoreLocationSection } from "@/components/store-location-section"
 import { BlogTeaserSection } from "@/components/blog-teaser-section"
 import { ContactSection } from "@/components/contact-section"
+import { HomeFaqSection } from "@/components/home-faq-section"
+import type { Metadata } from "next"
+import { jsonLdString, localBusinessJsonLd } from "@/lib/seo"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+}
 
 export default function HomePage() {
   return (
   <main className="min-h-screen overflow-x-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(localBusinessJsonLd()) }} />
       <Header />
       {/* Hero Section - Black background */}
       <HeroSection />
@@ -67,6 +75,9 @@ export default function HomePage() {
       <div className="bg-brand-black">
         <BlogTeaserSection />
       </div>
+
+      <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+      <HomeFaqSection />
 
       <div className="bg-brand-pink">
         <ContactSection />
