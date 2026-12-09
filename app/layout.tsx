@@ -8,7 +8,7 @@ import GlobalFetchLoader from "@/components/global-fetch-loader"
 import { Footer } from "@/components/footer"
 import { ConditionalFooter } from "@/components/conditional-footer"
 import { getSiteSettings } from "@/lib/site-settings"
-import { SITE_URL } from "@/lib/seo"
+import { OG_IMAGES, SITE_URL } from "@/lib/seo"
 import { Toaster } from "@/components/ui/toaster"
 
 // Use local Moonglade font files (Light 300, Regular 400, Bold 700)
@@ -60,7 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return new URL(String(filename).startsWith('/') ? filename : `/media/${filename}`, baseUrl).toString()
   }
 
-  const ogImg = undefined
+  const ogImg = new URL(OG_IMAGES.home, baseUrl).toString()
   const favicon = mediaUrl(settings?.favicon)
 
   const metadata: Metadata = {

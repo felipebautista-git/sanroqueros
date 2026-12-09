@@ -18,6 +18,17 @@ export const BUSINESS = {
 
 export type Faq = { question: string; answer: string }
 
+// Imágenes Open Graph 1200x630 (public/images)
+export const OG_IMAGES = {
+  home: "/images/og-sanroque.jpg",
+  perros: "/images/og-perros.jpg",
+  gatos: "/images/og-gatos.jpg",
+}
+
+export function ogImage(url: string, alt: string) {
+  return [{ url, width: 1200, height: 630, alt }]
+}
+
 export const HOME_FAQS: Faq[] = [
   {
     question: "¿Dónde queda SanRoque y cuál es su horario?",
@@ -45,6 +56,55 @@ export const HOME_FAQS: Faq[] = [
       "Te recomendamos agendar con anticipación por WhatsApp al +57 312 311 4435 para asegurar el horario que prefieras, sobre todo en temporadas de alta demanda como diciembre. Al escribir, cuéntanos la raza, el tamaño y el tipo de pelo de tu mascota para recomendarte el servicio adecuado.",
   },
 ]
+
+export const DOGS_FAQS: Faq[] = [
+  {
+    question: "¿Qué incluye el servicio Superstar para perros?",
+    answer:
+      "El Superstar es el servicio premium de SanRoque, hecho 100% con la línea Hydra Groomers. Incluye un protocolo de 4 baños especializados con mascarilla nutritiva Hydra, tratamiento hidratante de cutícula, secado térmico controlado, limpieza facial, corte de uñas, limpieza de oídos y dental, y aromaterapia canina relajante.",
+  },
+  {
+    question: "¿Qué es el Shanti Pet Spa para perros?",
+    answer:
+      "El Shanti Pet Spa es el servicio terapéutico de SanRoque con cosmecéutica italiana Iv San Bernard, en un entorno libre de jaulas y Fear Free. Incluye 3 baños terapéuticos minerales y ozonizados, masaje relajante muscular y anti-estrés, y limpieza facial dermoprotectora, pensado para el equilibrio físico y mental de tu perro.",
+  },
+  {
+    question: "¿Cómo sé qué tipo de manto tiene mi perro?",
+    answer:
+      "En esta página está el Identificador de Tipo de Manto: eliges la raza de tu perro y te muestra si su manto es corto o medio-largo, para recomendarte el servicio y la tarifa adecuados. Si tu perro es mestizo o tienes dudas, escríbenos por WhatsApp al +57 312 311 4435 y te orientamos.",
+  },
+]
+
+export const CATS_FAQS: Faq[] = [
+  {
+    question: "¿Cómo es el grooming para gatos en SanRoque?",
+    answer:
+      "En SanRoque el grooming de gatos se hace con técnicas Fear Free y en un ambiente libre de jaulas, en nuestra sede de la Calle 118 #15-45 en Bogotá. Según el servicio, usamos secado silencioso de bajo estrés y un protocolo cat-friendly para que tu michi viva la visita con la mayor calma posible.",
+  },
+  {
+    question: "¿Qué incluye el servicio Rockstar para gatos?",
+    answer:
+      "El Rockstar para gatos incluye doble baño con cosmética Velox, Pelunos y Hydra, secado y cepillado, corte de uñas, limpieza de oídos, limpieza dental y limpieza facial con Hydra Extra Soft Facial Shampoo. Además suma corte de peluquería felina profesional o deslanado especializado, según el estilo que necesite tu michi.",
+  },
+]
+
+/** Servicios de una página (perros o gatos) como JSON-LD Service + catálogo. */
+export function servicesJsonLd(opts: { name: string; url: string; animal: string; services: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: opts.name,
+    serviceType: `Grooming y spa para ${opts.animal}`,
+    url: opts.url,
+    areaServed: { "@type": "City", name: "Bogotá" },
+    provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#negocio`, name: BUSINESS.name, telephone: BUSINESS.telephone },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: opts.name,
+      itemListElement: opts.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } })),
+    },
+  }
+}
 
 export function faqPageJsonLd(faqs: Faq[]) {
   return {
