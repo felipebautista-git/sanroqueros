@@ -1,24 +1,9 @@
-import { getPayload } from "payload"
-import config from "@/payload.config"
+import { getPublishedPosts } from "@/lib/published-posts"
 import { SITE_URL } from "@/lib/seo"
 
 export const dynamic = "force-dynamic"
 
 type Entry = { loc: string; lastmod: string; changefreq: string; priority: string }
-
-async function getPublishedPosts(): Promise<{ slug: string; updatedAt?: string; date?: string }[]> {
-  try {
-    const payload = await getPayload({ config })
-    const res: any = await Promise.race([
-      (payload as any).find({ collection: "posts", where: { published: { equals: true } }, limit: 500, depth: 0, sort: "-date" }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000)),
-    ])
-    return res?.docs ?? []
-  } catch {
-    // Si la BD no responde, el sitemap sale igual con las páginas fijas
-    return []
-  }
-}
 
 export async function GET() {
   const now = new Date().toISOString()

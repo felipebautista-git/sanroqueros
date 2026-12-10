@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-10] - SEO diario: guías relacionadas del blog en /perros y /gatos, llms.txt con las guías, 2 preguntas frecuentes nuevas en /gatos (ver docs/seo-diario/2026-12-10.md)
+
 ## [2026-12-09] - SEO diario: imágenes Open Graph, preguntas frecuentes y JSON-LD Service en /perros y /gatos, BreadcrumbList en posts (ver docs/seo-diario/2026-12-09.md)
 
 ## [2026-12-08] - SEO diario: robots y sitemap corregidos, metadatos y canonical por página, LocalBusiness + FAQ en la home, BlogPosting, llms.txt (ver docs/seo-diario/2026-12-08.md)

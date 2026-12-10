@@ -18,3 +18,8 @@
 | 2026-12-09 | /blog/nudos-pelo-perro-prevenir-cuando-ir-peluqueria | ¿Puedo cortar los nudos de mi perro con tijeras? |
 | 2026-12-09 | /blog/nudos-pelo-perro-prevenir-cuando-ir-peluqueria | ¿Es mejor bañar al perro antes o después de desenredarlo? |
 | 2026-12-09 | /blog/nudos-pelo-perro-prevenir-cuando-ir-peluqueria | ¿Cada cuánto debo cepillar a mi perro para que no se le hagan nudos? |
+| 2026-12-10 | /gatos | ¿Mi gato puede tomar el servicio OzoneGlow? |
+| 2026-12-10 | /gatos | ¿Qué incluye el servicio Superstar para gatos? |
+| 2026-12-10 | /blog/cada-cuanto-cortar-unas-perro | ¿Qué hago si le corto el vivo de la uña a mi perro? |
+| 2026-12-10 | /blog/cada-cuanto-cortar-unas-perro | ¿Se pueden limar las uñas en vez de cortarlas? |
+| 2026-12-10 | /blog/cada-cuanto-cortar-unas-perro | ¿El servicio de baño de SanRoque incluye el corte de uñas? |

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type React from "react"
 import { FaqSection } from "@/components/faq-section"
+import { RelatedGuides } from "@/components/related-guides"
 import { CATS_FAQS, OG_IMAGES, SITE_URL, jsonLdString, ogImage, servicesJsonLd } from "@/lib/seo"
 
 const title = "Grooming y spa para gatos en Bogotá | SANROQUE"
@@ -26,6 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(services) }} />
       {children}
+      <RelatedGuides title="Guías para el cuidado de tu gato" slugs={["grooming-para-gatos-que-incluye", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "navidad-mascotas-comida-adornos-peligrosos"]} />
       <FaqSection faqs={CATS_FAQS} />
     </>
   )

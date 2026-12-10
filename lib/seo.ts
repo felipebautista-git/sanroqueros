@@ -86,6 +86,16 @@ export const CATS_FAQS: Faq[] = [
     answer:
       "El Rockstar para gatos incluye doble baño con cosmética Velox, Pelunos y Hydra, secado y cepillado, corte de uñas, limpieza de oídos, limpieza dental y limpieza facial con Hydra Extra Soft Facial Shampoo. Además suma corte de peluquería felina profesional o deslanado especializado, según el estilo que necesite tu michi.",
   },
+  {
+    question: "¿Mi gato puede tomar el servicio OzoneGlow?",
+    answer:
+      "Sí. SanRoque ofrece OzoneGlow para michis, una experiencia adicional de spa que combina vapor, ozono y cromoterapia para complementar el baño o el grooming. El vapor aporta humedad y ayuda a la cosmética, el ozono hace parte del cuidado de piel y pelaje, y la cromoterapia busca relajación y calma durante la visita.",
+  },
+  {
+    question: "¿Qué incluye el servicio Superstar para gatos?",
+    answer:
+      "El Superstar para gatos es el servicio premium de SanRoque, hecho 100% con productos Hydra Groomers. Incluye baño especializado con mascarilla nutritiva Hydra, tratamiento hidratante de cutícula, secado térmico silencioso de bajo estrés, limpieza facial, corte de uñas, limpieza de oídos y dental, con un protocolo cat-friendly.",
+  },
 ]
 
 /** Servicios de una página (perros o gatos) como JSON-LD Service + catálogo. */
