@@ -11,6 +11,7 @@ import config from "@/payload.config"
 import { ShareButton } from "@/components/share-button"
 import { getSiteSettings } from "@/lib/site-settings"
 import { SITE_URL, jsonLdString } from "@/lib/seo"
+import { getPublishedPosts } from "@/lib/published-posts"
 
 async function getPost(slug: string) {
   try {
@@ -27,6 +28,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await getPost(slug)
   // Los borradores (published: false) no se muestran en el sitio público
   if (!post || post.published === false) notFound()
+
+  // Otros artículos publicados (más recientes), para enlazado interno
+  const related = (await getPublishedPosts(10)).filter((p) => p.slug !== slug).slice(0, 3)
 
   const postUrl = `${SITE_URL}/blog/${slug}`
   const imageSrc = post.mainImage?.file?.url || post.mainImage?.imageUrl
@@ -136,7 +140,29 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-  {/* TODO: relacionados (opcional) */}
+      {related.length > 0 ? (
+        <section className="py-12 bg-black" aria-labelledby="relacionados-titulo">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <h2 id="relacionados-titulo" className="font-heading text-3xl font-bold text-white mb-6">
+                Sigue leyendo
+              </h2>
+              <div className="grid gap-4 md:grid-cols-3">
+                {related.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/blog/${r.slug}`}
+                    className="block rounded-xl border border-gray-800 bg-gray-950 p-5 transition-colors hover:border-brand-yellow"
+                  >
+                    <h3 className="text-base font-semibold text-white leading-snug">{r.title}</h3>
+                    <span className="mt-3 inline-block text-sm font-semibold text-brand-yellow">Leer artículo →</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
     </main>
   )
 }

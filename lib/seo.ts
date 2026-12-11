@@ -14,6 +14,12 @@ export const BUSINESS = {
   region: "Bogotá D.C.",
   country: "CO",
   whatsapp: "https://wa.me/573123114435",
+  // Perfiles oficiales enlazados en el footer del sitio
+  sameAs: [
+    "https://www.instagram.com/sanroquecol/",
+    "https://www.facebook.com/SanRoqueCol",
+    "https://www.youtube.com/@sanroquepetwellnessgroomin7897",
+  ],
 }
 
 export type Faq = { question: string; answer: string }
@@ -72,6 +78,16 @@ export const DOGS_FAQS: Faq[] = [
     question: "¿Cómo sé qué tipo de manto tiene mi perro?",
     answer:
       "En esta página está el Identificador de Tipo de Manto: eliges la raza de tu perro y te muestra si su manto es corto o medio-largo, para recomendarte el servicio y la tarifa adecuados. Si tu perro es mestizo o tienes dudas, escríbenos por WhatsApp al +57 312 311 4435 y te orientamos.",
+  },
+  {
+    question: "¿Puedo agregar OzoneGlow al baño de mi perro?",
+    answer:
+      "Sí. En SanRoque, OzoneGlow está disponible como complemento de cualquier baño o grooming para perros, en nuestra sede de la Calle 118 #15-45 en Bogotá. Combina vapor, ozono y cromoterapia para sumar hidratación, cuidado de piel y pelaje y un momento de relajación. Agéndalo por WhatsApp al 312 311 4435.",
+  },
+  {
+    question: "¿Qué cosmética usan en SanRoque para bañar a los perros?",
+    answer:
+      "Depende del servicio. El SanRoquero usa cosmética Velox; el Rockstar combina Velox y Pelunos; el Superstar se hace 100% con la línea Hydra Groomers, y el Shanti Pet Spa con cosmecéutica italiana Iv San Bernard. Todos incluyen la limpieza facial con Hydra Extra Soft Facial Shampoo, salvo el Shanti, que usa limpieza facial dermoprotectora.",
   },
 ]
 
@@ -155,6 +171,7 @@ export function localBusinessJsonLd() {
         closes: "18:00",
       },
     ],
+    sameAs: BUSINESS.sameAs,
     knowsAbout: ["Grooming para perros", "Grooming para gatos", "Peluquería canina", "Spa para mascotas"],
   }
 }

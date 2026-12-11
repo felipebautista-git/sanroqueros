@@ -23,3 +23,8 @@
 | 2026-12-10 | /blog/cada-cuanto-cortar-unas-perro | ¿Qué hago si le corto el vivo de la uña a mi perro? |
 | 2026-12-10 | /blog/cada-cuanto-cortar-unas-perro | ¿Se pueden limar las uñas en vez de cortarlas? |
 | 2026-12-10 | /blog/cada-cuanto-cortar-unas-perro | ¿El servicio de baño de SanRoque incluye el corte de uñas? |
+| 2026-12-11 | /perros | ¿Puedo agregar OzoneGlow al baño de mi perro? |
+| 2026-12-11 | /perros | ¿Qué cosmética usan en SanRoque para bañar a los perros? |
+| 2026-12-11 | /blog/cuidado-pliegues-bano-bulldog-frances-pug | ¿Con qué se limpian los pliegues de un bulldog francés? |
+| 2026-12-11 | /blog/cuidado-pliegues-bano-bulldog-frances-pug | ¿Por qué huelen mal los pliegues de mi pug? |
+| 2026-12-11 | /blog/cuidado-pliegues-bano-bulldog-frances-pug | ¿Puedo llevar a mi bulldog francés o pug a SanRoque? |
