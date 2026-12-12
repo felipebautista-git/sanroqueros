@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-12] - SEO diario: ItemList en /blog, LocalBusiness con mapa, parqueadero y premio, WebSite JSON-LD, 2 preguntas frecuentes nuevas en la home (ver docs/seo-diario/2026-12-12.md)
+
 ## [2026-12-11] - SEO diario: título y descripción de la home, sameAs en LocalBusiness, "Sigue leyendo" en los posts, 2 preguntas frecuentes nuevas en /perros (ver docs/seo-diario/2026-12-11.md)
 
 ## [2026-12-10] - SEO diario: guías relacionadas del blog en /perros y /gatos, llms.txt con las guías, 2 preguntas frecuentes nuevas en /gatos (ver docs/seo-diario/2026-12-10.md)

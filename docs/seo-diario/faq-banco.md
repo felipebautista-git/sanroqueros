@@ -28,3 +28,8 @@
 | 2026-12-11 | /blog/cuidado-pliegues-bano-bulldog-frances-pug | ¿Con qué se limpian los pliegues de un bulldog francés? |
 | 2026-12-11 | /blog/cuidado-pliegues-bano-bulldog-frances-pug | ¿Por qué huelen mal los pliegues de mi pug? |
 | 2026-12-11 | /blog/cuidado-pliegues-bano-bulldog-frances-pug | ¿Puedo llevar a mi bulldog francés o pug a SanRoque? |
+| 2026-12-12 | / (home) | ¿Qué significa que SanRoque sea Fear Free? |
+| 2026-12-12 | / (home) | ¿SanRoque ha recibido algún reconocimiento? |
+| 2026-12-12 | /blog/por-que-mi-perro-huele-mal-aunque-lo-bane | ¿Por qué mi perro huele mal justo después del baño? |
+| 2026-12-12 | /blog/por-que-mi-perro-huele-mal-aunque-lo-bane | ¿Un perfume para perros quita el mal olor? |
+| 2026-12-12 | /blog/por-que-mi-perro-huele-mal-aunque-lo-bane | ¿La limpieza de oídos del baño reemplaza el tratamiento de una otitis? |

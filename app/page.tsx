@@ -15,7 +15,7 @@ import { BlogTeaserSection } from "@/components/blog-teaser-section"
 import { ContactSection } from "@/components/contact-section"
 import { HomeFaqSection } from "@/components/home-faq-section"
 import type { Metadata } from "next"
-import { jsonLdString, localBusinessJsonLd } from "@/lib/seo"
+import { jsonLdString, localBusinessJsonLd, websiteJsonLd } from "@/lib/seo"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,6 +25,7 @@ export default function HomePage() {
   return (
   <main className="min-h-screen overflow-x-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(localBusinessJsonLd()) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(websiteJsonLd()) }} />
       <Header />
       {/* Hero Section - Black background */}
       <HeroSection />

@@ -14,6 +14,8 @@ export const BUSINESS = {
   region: "Bogotá D.C.",
   country: "CO",
   whatsapp: "https://wa.me/573123114435",
+  // Mismo enlace de Google Maps que usa la sección de ubicación del sitio
+  map: "https://www.google.com/maps/search/?api=1&query=SANROQUE+Pet+Spa+Calle+118+Bogota",
   // Perfiles oficiales enlazados en el footer del sitio
   sameAs: [
     "https://www.instagram.com/sanroquecol/",
@@ -60,6 +62,16 @@ export const HOME_FAQS: Faq[] = [
     question: "¿Necesito agendar cita para llevar a mi mascota?",
     answer:
       "Te recomendamos agendar con anticipación por WhatsApp al +57 312 311 4435 para asegurar el horario que prefieras, sobre todo en temporadas de alta demanda como diciembre. Al escribir, cuéntanos la raza, el tamaño y el tipo de pelo de tu mascota para recomendarte el servicio adecuado.",
+  },
+  {
+    question: "¿Qué significa que SanRoque sea Fear Free?",
+    answer:
+      "Significa que SanRoque cuenta con la certificación Fear Free en bienestar animal, basada en técnicas especializadas para reducir el miedo, el estrés y la ansiedad de las mascotas durante su atención. Por eso trabajamos en una sede 100% libre de jaulas en Bogotá, con un manejo tranquilo y respetuoso para cada perro y gato.",
+  },
+  {
+    question: "¿SanRoque ha recibido algún reconocimiento?",
+    answer:
+      "Sí. SanRoque fue reconocido como Mejor Spa y Peluquería en Bogotá en los 6° Premios PetIndustry 2025, un reconocimiento a la excelencia en servicios de grooming y bienestar para mascotas. Además cuenta con la certificación Fear Free en bienestar animal y atiende en una sede libre de jaulas en la Calle 118 #15-45.",
   },
 ]
 
@@ -172,7 +184,40 @@ export function localBusinessJsonLd() {
       },
     ],
     sameAs: BUSINESS.sameAs,
+    hasMap: BUSINESS.map,
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "Parqueadero", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Sede libre de jaulas", value: true },
+    ],
+    award: "Mejor Spa y Peluquería en Bogotá – 6° Premios PetIndustry 2025",
     knowsAbout: ["Grooming para perros", "Grooming para gatos", "Peluquería canina", "Spa para mascotas"],
+  }
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#sitio`,
+    name: BUSINESS.name,
+    url: SITE_URL,
+    inLanguage: "es-CO",
+    publisher: { "@id": `${SITE_URL}/#negocio` },
+  }
+}
+
+/** Lista de artículos del blog como JSON-LD ItemList. */
+export function blogItemListJsonLd(posts: { slug: string; title: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Blog de SANROQUE",
+    itemListElement: posts.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE_URL}/blog/${p.slug}`,
+      name: p.title,
+    })),
   }
 }
 
