@@ -124,6 +124,16 @@ export const CATS_FAQS: Faq[] = [
     answer:
       "El Superstar para gatos es el servicio premium de SanRoque, hecho 100% con productos Hydra Groomers. Incluye baño especializado con mascarilla nutritiva Hydra, tratamiento hidratante de cutícula, secado térmico silencioso de bajo estrés, limpieza facial, corte de uñas, limpieza de oídos y dental, con un protocolo cat-friendly.",
   },
+  {
+    question: "¿Qué es el Shanti Pet Spa para gatos?",
+    answer:
+      "El Shanti Pet Spa es el servicio terapéutico de SanRoque para gatos, con cosmecéutica italiana Iv San Bernard en un entorno felino libre de jaulas y Fear Free. Incluye baños terapéuticos minerales dermoprotectores con aromaterapia, técnicas de relajación felina, limpieza facial dermoprotectora suave, corte de uñas y limpieza de oídos y dental.",
+  },
+  {
+    question: "¿Qué incluye el servicio SanRoquero para gatos?",
+    answer:
+      "El SanRoquero para gatos es el servicio de mantenimiento de SanRoque con cosmética Velox. Incluye doble baño (baño + enjuague / baño + enjuague), secado y cepillado, corte de uñas, limpieza de oídos, limpieza dental y limpieza facial con Hydra Extra Soft Facial Shampoo. No incluye corte de peluquería ni sesiones de desenredo.",
+  },
 ]
 
 /** Servicios de una página (perros o gatos) como JSON-LD Service + catálogo. */

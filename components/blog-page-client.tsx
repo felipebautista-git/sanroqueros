@@ -22,8 +22,9 @@ type Post = {
   mainImage?: { file?: any; imageUrl?: string; alt?: string }
 }
 
-const useBlogData = () => {
-  const [posts, setPosts] = useState<Post[]>([])
+const useBlogData = (initialPosts: Post[]) => {
+  // Arranca con los posts que manda el servidor (HTML indexable) y luego refresca en el cliente
+  const [posts, setPosts] = useState<Post[]>(initialPosts)
   const [page, setPage] = useState<any>(null)
   useEffect(() => {
     ;(async () => {
@@ -34,10 +35,9 @@ const useBlogData = () => {
         ])
         const pData = pRes.ok ? await pRes.json() : []
         const gJson = gRes.ok ? await gRes.json() : null
-        setPosts(pData)
+        if (Array.isArray(pData)) setPosts(pData)
         setPage(gJson?.data || null)
       } catch {
-        setPosts([])
         setPage(null)
       }
     })()
@@ -45,9 +45,9 @@ const useBlogData = () => {
   return { posts, page }
 }
 
-export function BlogPageClient() {
+export function BlogPageClient({ initialPosts = [] }: { initialPosts?: Post[] }) {
   const [selectedCategory, setSelectedCategory] = useState("Todos")
-  const { posts, page } = useBlogData()
+  const { posts, page } = useBlogData(initialPosts)
 
   const categories = useMemo(() => {
     const set = new Set<string>(['Todos'])

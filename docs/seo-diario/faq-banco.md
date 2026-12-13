@@ -33,3 +33,8 @@
 | 2026-12-12 | /blog/por-que-mi-perro-huele-mal-aunque-lo-bane | ¿Por qué mi perro huele mal justo después del baño? |
 | 2026-12-12 | /blog/por-que-mi-perro-huele-mal-aunque-lo-bane | ¿Un perfume para perros quita el mal olor? |
 | 2026-12-12 | /blog/por-que-mi-perro-huele-mal-aunque-lo-bane | ¿La limpieza de oídos del baño reemplaza el tratamiento de una otitis? |
+| 2026-12-13 | /gatos | ¿Qué es el Shanti Pet Spa para gatos? |
+| 2026-12-13 | /gatos | ¿Qué incluye el servicio SanRoquero para gatos? |
+| 2026-12-13 | /blog/bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario | ¿Es normal que mi gato vomite bolas de pelo? |
+| 2026-12-13 | /blog/bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario | ¿Cada cuánto debo cepillar a mi gato? |
+| 2026-12-13 | /blog/bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario | ¿Qué es el deslanado para gatos? |
