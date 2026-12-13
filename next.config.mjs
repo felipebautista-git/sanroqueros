@@ -21,6 +21,14 @@ if (process.env.CODESPACE_NAME && process.env.GITHUB_CODESPACES_PORT_FORWARDING_
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Posts antiguos del blog (reemplazados el 2026-12-04) que Search Console aún muestra:
+  // redirección permanente al contenido actual más cercano
+  async redirects() {
+    return [
+      { source: '/blog/beneficios-grooming-profesional', destination: '/perros', permanent: true },
+      { source: '/blog/cuidado-basico-perros-gatos', destination: '/blog/cada-cuanto-banar-a-tu-perro', permanent: true },
+    ]
+  },
   experimental: {
     serverActions: {
       allowedOrigins,

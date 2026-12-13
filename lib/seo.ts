@@ -172,6 +172,7 @@ export function localBusinessJsonLd() {
     "@type": "LocalBusiness",
     "@id": `${SITE_URL}/#negocio`,
     name: BUSINESS.name,
+    alternateName: ["San Roque", "SanRoque", "San Roque Spa"],
     description: BUSINESS.description,
     url: SITE_URL,
     telephone: BUSINESS.telephone,

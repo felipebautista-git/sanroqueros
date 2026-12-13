@@ -179,7 +179,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return new URL(String(filename).startsWith('/') ? filename : `/media/${filename}`, baseUrl).toString()
   }
 
-  const title = post?.title ? `${post.title} | SANROQUE` : 'Blog | SANROQUE'
+  // Post inexistente o borrador: sin canonical y fuera del índice
+  if (!post || post.published === false) {
+    return { title: 'Artículo no encontrado | SANROQUE', robots: { index: false, follow: true } }
+  }
+  const title = `${post.title} | SANROQUE`
   const description = post?.excerpt || 'Contenido del blog de SANROQUE'
   const og = mediaUrl(post?.mainImage)
 
@@ -187,7 +191,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: `/blog/${slug}` },
-    ...(post?.published === false ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title,
       description,

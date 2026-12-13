@@ -4,7 +4,7 @@ import { FaqSection } from "@/components/faq-section"
 import { RelatedGuides } from "@/components/related-guides"
 import { CATS_FAQS, OG_IMAGES, SITE_URL, jsonLdString, ogImage, servicesJsonLd } from "@/lib/seo"
 
-const title = "Grooming y spa para gatos en Bogotá | SANROQUE"
+const title = "Peluquería y grooming para gatos en Bogotá | SANROQUE"
 const description = "Baño, grooming y spa para gatos en Bogotá con manejo tranquilo y sin jaulas. Conoce los servicios felinos de SanRoque en la Calle 118 #15-45 y agenda por WhatsApp."
 
 export const metadata: Metadata = {

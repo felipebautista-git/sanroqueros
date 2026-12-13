@@ -4,8 +4,8 @@ import { FaqSection } from "@/components/faq-section"
 import { RelatedGuides } from "@/components/related-guides"
 import { DOGS_FAQS, OG_IMAGES, SITE_URL, jsonLdString, ogImage, servicesJsonLd } from "@/lib/seo"
 
-const title = "Spa y peluquería para perros en Bogotá | SANROQUE"
-const description = "Baño, grooming y peluquería para perros en Bogotá según raza y tipo de pelo. Servicios SanRoquero y Rockstar, sede libre de jaulas en la Calle 118 #15-45."
+const title = "Grooming canino y spa para perros en Bogotá | SANROQUE"
+const description = "Grooming canino, baño y peluquería para perros en Bogotá según raza y tipo de pelo. Servicios SanRoquero y Rockstar, sede libre de jaulas en la Calle 118 #15-45."
 
 export const metadata: Metadata = {
   title,
