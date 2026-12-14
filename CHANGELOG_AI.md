@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-14] - SEO diario: las dos sedes (Cedritos y Santa Bárbara) en JSON-LD, preguntas frecuentes y llms.txt; corrige rondas anteriores que mostraban una sola sede (ver docs/seo-diario/2026-12-14.md)
+
 ## [2026-12-13] - SEO con datos de Search Console: redirecciones de posts antiguos, títulos de /perros y /gatos con las consultas reales, "San Roque" como nombre alternativo (ver docs/seo-diario/gsc-2026-12-13.md)
 
 ## [2026-12-13] - SEO diario: listado de /blog renderizado en el servidor, 2 preguntas frecuentes nuevas en /gatos (ver docs/seo-diario/2026-12-13.md)

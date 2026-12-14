@@ -14,9 +14,10 @@ export async function GET() {
 
 > ${BUSINESS.description}
 
-- Sede: ${BUSINESS.streetAddress}, ${BUSINESS.locality}, Colombia (con parqueadero, libre de jaulas).
-- Horario: lunes a sábado, 8:00 a. m. a 6:00 p. m.
-- Teléfono y WhatsApp: ${BUSINESS.telephone} (${BUSINESS.whatsapp})
+## Sedes en Bogotá
+
+- Cedritos: Calle 140 #17A-13. WhatsApp +57 315 443 3109 (https://wa.me/573154433109).
+- Santa Bárbara (sede más nueva): Calle 118 #15-45. Lunes a sábado, 8:00 a. m. a 6:00 p. m.; con parqueadero. WhatsApp +57 312 311 4435 (https://wa.me/573123114435).
 
 ## Servicios
 

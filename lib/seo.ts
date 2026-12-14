@@ -7,15 +7,37 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.sanroq
 export const BUSINESS = {
   name: "SANROQUE",
   description:
-    "Spa y peluquería boutique para perros y gatos en Bogotá: baño, grooming, peluquería y experiencias de spa como OzoneGlow, en una sede libre de jaulas.",
-  telephone: "+57 312 311 4435",
-  streetAddress: "Calle 118 #15-45",
+    "Spa y peluquería boutique para perros y gatos en Bogotá: baño, grooming, peluquería y experiencias de spa como OzoneGlow. Dos sedes: Cedritos (Calle 140) y Santa Bárbara (Calle 118).",
   locality: "Bogotá",
   region: "Bogotá D.C.",
   country: "CO",
-  whatsapp: "https://wa.me/573123114435",
-  // Mismo enlace de Google Maps que usa la sección de ubicación del sitio
-  map: "https://www.google.com/maps/search/?api=1&query=SANROQUE+Pet+Spa+Calle+118+Bogota",
+  // Sedes (mismos datos que /links y /redes). Horario y parqueadero solo están
+  // confirmados en el sitio para la sede de la Calle 118.
+  sedes: [
+    {
+      id: "sede-cedritos",
+      name: "SANROQUE Cedritos",
+      streetAddress: "Calle 140 #17A-13",
+      neighborhood: "Cedritos",
+      telephone: "+57 315 443 3109",
+      whatsapp: "https://wa.me/573154433109",
+    },
+    {
+      id: "sede-santa-barbara",
+      name: "SANROQUE Santa Bárbara",
+      streetAddress: "Calle 118 #15-45",
+      neighborhood: "Santa Bárbara",
+      telephone: "+57 312 311 4435",
+      whatsapp: "https://wa.me/573123114435",
+      map: "https://www.google.com/maps/search/?api=1&query=SANROQUE+Pet+Spa+Calle+118+Bogota",
+      opens: "08:00",
+      closes: "18:00",
+      parking: true,
+    },
+  ] as {
+    id: string; name: string; streetAddress: string; neighborhood: string; telephone: string; whatsapp: string
+    map?: string; opens?: string; closes?: string; parking?: boolean
+  }[],
   // Perfiles oficiales enlazados en el footer del sitio
   sameAs: [
     "https://www.instagram.com/sanroquecol/",
@@ -39,9 +61,19 @@ export function ogImage(url: string, alt: string) {
 
 export const HOME_FAQS: Faq[] = [
   {
-    question: "¿Dónde queda SanRoque y cuál es su horario?",
+    question: "¿Dónde quedan las sedes de SanRoque y cuál es su horario?",
     answer:
-      "SanRoque queda en la Calle 118 #15-45, en Bogotá, y atiende de lunes a sábado de 8:00 a. m. a 6:00 p. m. La sede tiene parqueadero, es de fácil acceso y trabaja sin jaulas. Puedes agendar o resolver dudas por WhatsApp al +57 312 311 4435.",
+      "SanRoque tiene dos sedes en Bogotá: Cedritos, en la Calle 140 #17A-13, y Santa Bárbara, en la Calle 118 #15-45. La sede de la Calle 118 atiende de lunes a sábado de 8:00 a. m. a 6:00 p. m. y tiene parqueadero. Para el horario de Cedritos, escribe al WhatsApp de esa sede.",
+  },
+  {
+    question: "¿Cuál es el WhatsApp de cada sede de SanRoque?",
+    answer:
+      "Cada sede tiene su propio WhatsApp: Cedritos (Calle 140 #17A-13) responde al +57 315 443 3109 y Santa Bárbara (Calle 118 #15-45) al +57 312 311 4435. Escribe a la sede donde quieres atender a tu mascota para agendar, consultar tarifas según tamaño y manto o resolver dudas sobre los servicios.",
+  },
+  {
+    question: "¿A qué sede de SanRoque me conviene ir?",
+    answer:
+      "A la que te quede más cerca: Cedritos está en la Calle 140 #17A-13 y Santa Bárbara, la sede más nueva, en la Calle 118 #15-45, ambas en Bogotá. El servicio OzoneGlow se presenta en la sede de la Calle 118; si te interesa en Cedritos, pregunta antes por WhatsApp para confirmar disponibilidad.",
   },
   {
     question: "¿SanRoque atiende gatos además de perros?",
@@ -66,12 +98,12 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "¿Qué significa que SanRoque sea Fear Free?",
     answer:
-      "Significa que SanRoque cuenta con la certificación Fear Free en bienestar animal, basada en técnicas especializadas para reducir el miedo, el estrés y la ansiedad de las mascotas durante su atención. Por eso trabajamos en una sede 100% libre de jaulas en Bogotá, con un manejo tranquilo y respetuoso para cada perro y gato.",
+      "Significa que SanRoque cuenta con la certificación Fear Free en bienestar animal, basada en técnicas especializadas para reducir el miedo, el estrés y la ansiedad de las mascotas durante su atención. Por eso trabajamos en espacios 100% libres de jaulas en Bogotá, con un manejo tranquilo y respetuoso para cada perro y gato.",
   },
   {
     question: "¿SanRoque ha recibido algún reconocimiento?",
     answer:
-      "Sí. SanRoque fue reconocido como Mejor Spa y Peluquería en Bogotá en los 6° Premios PetIndustry 2025, un reconocimiento a la excelencia en servicios de grooming y bienestar para mascotas. Además cuenta con la certificación Fear Free en bienestar animal y atiende en una sede libre de jaulas en la Calle 118 #15-45.",
+      "Sí. SanRoque fue reconocido como Mejor Spa y Peluquería en Bogotá en los 6° Premios PetIndustry 2025, un reconocimiento a la excelencia en servicios de grooming y bienestar para mascotas. Además cuenta con la certificación Fear Free en bienestar animal y atiende en Bogotá en sus sedes de Cedritos (Calle 140) y Santa Bárbara (Calle 118).",
   },
 ]
 
@@ -107,7 +139,7 @@ export const CATS_FAQS: Faq[] = [
   {
     question: "¿Cómo es el grooming para gatos en SanRoque?",
     answer:
-      "En SanRoque el grooming de gatos se hace con técnicas Fear Free y en un ambiente libre de jaulas, en nuestra sede de la Calle 118 #15-45 en Bogotá. Según el servicio, usamos secado silencioso de bajo estrés y un protocolo cat-friendly para que tu michi viva la visita con la mayor calma posible.",
+      "En SanRoque el grooming de gatos se hace con técnicas Fear Free y en un ambiente libre de jaulas, en nuestras sedes de Bogotá. Según el servicio, usamos secado silencioso de bajo estrés y un protocolo cat-friendly para que tu michi viva la visita con la mayor calma posible.",
   },
   {
     question: "¿Qué incluye el servicio Rockstar para gatos?",
@@ -145,7 +177,7 @@ export function servicesJsonLd(opts: { name: string; url: string; animal: string
     serviceType: `Grooming y spa para ${opts.animal}`,
     url: opts.url,
     areaServed: { "@type": "City", name: "Bogotá" },
-    provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#negocio`, name: BUSINESS.name, telephone: BUSINESS.telephone },
+    provider: { "@id": `${SITE_URL}/#negocio` },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: opts.name,
@@ -167,41 +199,55 @@ export function faqPageJsonLd(faqs: Faq[]) {
 }
 
 export function localBusinessJsonLd() {
-  return {
-    "@context": "https://schema.org",
+  const sedes = BUSINESS.sedes.map((sede) => ({
     "@type": "LocalBusiness",
-    "@id": `${SITE_URL}/#negocio`,
-    name: BUSINESS.name,
-    alternateName: ["San Roque", "SanRoque", "San Roque Spa"],
-    description: BUSINESS.description,
+    "@id": `${SITE_URL}/#${sede.id}`,
+    name: sede.name,
     url: SITE_URL,
-    telephone: BUSINESS.telephone,
-    image: `${SITE_URL}/images/sanroque-logo-black.webp`,
-    logo: `${SITE_URL}/images/sanroque-logo-black.webp`,
+    telephone: sede.telephone,
+    image: `${SITE_URL}/images/og-sanroque.jpg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: BUSINESS.streetAddress,
+      streetAddress: sede.streetAddress,
       addressLocality: BUSINESS.locality,
       addressRegion: BUSINESS.region,
       addressCountry: BUSINESS.country,
     },
-    areaServed: { "@type": "City", name: "Bogotá" },
-    openingHoursSpecification: [
+    ...(sede.map ? { hasMap: sede.map } : {}),
+    ...(sede.opens && sede.closes
+      ? {
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              opens: sede.opens,
+              closes: sede.closes,
+            },
+          ],
+        }
+      : {}),
+    ...(sede.parking ? { amenityFeature: [{ "@type": "LocationFeatureSpecification", name: "Parqueadero", value: true }] } : {}),
+    parentOrganization: { "@id": `${SITE_URL}/#negocio` },
+  }))
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "08:00",
-        closes: "18:00",
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#negocio`,
+        name: BUSINESS.name,
+        alternateName: ["San Roque", "SanRoque", "San Roque Spa"],
+        description: BUSINESS.description,
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/sanroque-logo-black.webp`,
+        sameAs: BUSINESS.sameAs,
+        award: "Mejor Spa y Peluquería en Bogotá – 6° Premios PetIndustry 2025",
+        knowsAbout: ["Grooming para perros", "Grooming para gatos", "Peluquería canina", "Spa para mascotas"],
+        department: sedes.map((x) => ({ "@id": x["@id"] })),
       },
+      ...sedes,
     ],
-    sameAs: BUSINESS.sameAs,
-    hasMap: BUSINESS.map,
-    amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Parqueadero", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Sede libre de jaulas", value: true },
-    ],
-    award: "Mejor Spa y Peluquería en Bogotá – 6° Premios PetIndustry 2025",
-    knowsAbout: ["Grooming para perros", "Grooming para gatos", "Peluquería canina", "Spa para mascotas"],
   }
 }
 

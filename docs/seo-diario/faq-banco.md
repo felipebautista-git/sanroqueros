@@ -38,3 +38,9 @@
 | 2026-12-13 | /blog/bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario | ¿Es normal que mi gato vomite bolas de pelo? |
 | 2026-12-13 | /blog/bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario | ¿Cada cuánto debo cepillar a mi gato? |
 | 2026-12-13 | /blog/bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario | ¿Qué es el deslanado para gatos? |
+| 2026-12-14 | / (home) | ¿Dónde quedan las sedes de SanRoque y cuál es su horario? (corrige "¿Dónde queda SanRoque…?") |
+| 2026-12-14 | / (home) | ¿Cuál es el WhatsApp de cada sede de SanRoque? |
+| 2026-12-14 | / (home) | ¿A qué sede de SanRoque me conviene ir? |
+| 2026-12-14 | /blog/spa-para-perros-bogota-que-incluye-como-elegir | ¿Qué diferencia hay entre un spa para perros y una peluquería canina? |
+| 2026-12-14 | /blog/spa-para-perros-bogota-que-incluye-como-elegir | ¿Cada cuánto llevar a mi perro al spa? |
+| 2026-12-14 | /blog/spa-para-perros-bogota-que-incluye-como-elegir | ¿Dónde queda el spa para perros de SanRoque en Bogotá? |
