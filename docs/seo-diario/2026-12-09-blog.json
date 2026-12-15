@@ -9,7 +9,7 @@
   "featured": false,
   "imageUrl": "/images/yorkshire-terriers.webp",
   "imageAlt": "Yorkshire terriers con el pelo cepillado y sin nudos en SanRoque, Bogotá",
-  "published": false,
+  "published": true,
   "blocks": [
     { "p": "**Respuesta corta:** los nudos se previenen con cepillado frecuente (varias veces por semana en perros de pelo largo o rizado), secando muy bien después de cada baño o paseo con lluvia y con cortes de mantenimiento periódicos. Si el nudo está pegado a la piel, cubre una zona grande o a tu perro le duele, no lo cortes en casa: llévalo a un groomer." },
     { "h2": "¿Por qué se le forman nudos al pelo de mi perro?" },

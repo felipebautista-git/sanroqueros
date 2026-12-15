@@ -9,7 +9,7 @@
   "featured": false,
   "imageUrl": "/images/happy-dog-bath.webp",
   "imageAlt": "Perro feliz después del baño en SanRoque, listo para salir de vacaciones",
-  "published": false,
+  "published": true,
   "blocks": [
     { "p": "**Respuesta corta:** si vas a viajar con tu mascota en diciembre, programa su baño, corte de uñas y cepillado entre 2 y 5 días antes de salir, llévala a revisión con su veterinario, confirma los requisitos de la aerolínea o del transporte y acostúmbrala al guacal desde ya. Para viajes fuera de Colombia, el trámite ante el ICA se hace con anticipación." },
     { "h2": "¿Cuándo conviene hacerle el grooming antes del viaje?" },

@@ -9,7 +9,7 @@
   "featured": false,
   "imageUrl": "/images/happy-dog-bath.webp",
   "imageAlt": "Perro limpio y feliz después de su baño en SanRoque, Bogotá",
-  "published": false,
+  "published": true,
   "blocks": [
     {
       "p": "**Respuesta corta:** si tu perro huele mal pocos días después del baño, el problema casi nunca es la falta de champú. Las causas más comunes son los oídos (otitis), la piel (grasa, hongos o dermatitis), los dientes (sarro o gingivitis) y las glándulas anales. Revisa esas zonas y, si el olor sigue, consulta al veterinario."
