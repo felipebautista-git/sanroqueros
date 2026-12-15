@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="relative h-96 rounded-xl overflow-hidden">
-              <Image src={post.mainImage?.file?.url || post.mainImage?.imageUrl || "/placeholder.svg"} alt={post.title} fill className="object-cover" />
+              <Image src={post.mainImage?.file?.url || post.mainImage?.imageUrl || "/placeholder.svg"} alt={post.mainImage?.alt || post.title} fill className="object-cover" />
             </div>
           </div>
         </div>
@@ -136,6 +136,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             {post.content?.root ? <RichText value={post.content} whatsappUrl={whatsappUrl} /> : null}
+          </div>
+        </div>
+      </section>
+
+      {/* Enlaces a las páginas de servicios (enlazado interno desde el blog) */}
+      <section className="py-8 bg-black" aria-labelledby="servicios-relacionados-titulo">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <h2 id="servicios-relacionados-titulo" className="font-heading text-3xl font-bold text-white mb-6">
+              Servicios de SanRoque
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              <Link href="/perros" className="block rounded-xl border border-gray-800 bg-gray-950 p-5 transition-colors hover:border-brand-yellow">
+                <h3 className="text-base font-semibold text-white">Grooming y spa para perros</h3>
+                <p className="mt-1 text-sm text-gray-400">SanRoquero, Rockstar, Superstar y Shanti Pet Spa, con tarifas según tamaño y manto.</p>
+              </Link>
+              <Link href="/gatos" className="block rounded-xl border border-gray-800 bg-gray-950 p-5 transition-colors hover:border-brand-yellow">
+                <h3 className="text-base font-semibold text-white">Peluquería y grooming para gatos</h3>
+                <p className="mt-1 text-sm text-gray-400">Servicios felinos con técnicas Fear Free y tarifas según el manto de tu michi.</p>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -133,6 +133,11 @@ export const DOGS_FAQS: Faq[] = [
     answer:
       "Depende del servicio. El SanRoquero usa cosmética Velox; el Rockstar combina Velox y Pelunos; el Superstar se hace 100% con la línea Hydra Groomers, y el Shanti Pet Spa con cosmecéutica italiana Iv San Bernard. Todos incluyen la limpieza facial con Hydra Extra Soft Facial Shampoo, salvo el Shanti, que usa limpieza facial dermoprotectora.",
   },
+  {
+    question: "¿Dónde veo las tarifas de los servicios para perros?",
+    answer:
+      "En esta página, en la sección Lista de Precios, están las tarifas de SanRoquero, Rockstar, Superstar y Shanti Pet Spa según el tamaño y el tipo de manto de tu perro. Si no sabes qué manto tiene, usa el Identificador de Tipo de Manto o escribe al WhatsApp de tu sede de SanRoque para que te orienten.",
+  },
 ]
 
 export const CATS_FAQS: Faq[] = [
@@ -165,6 +170,11 @@ export const CATS_FAQS: Faq[] = [
     question: "¿Qué incluye el servicio SanRoquero para gatos?",
     answer:
       "El SanRoquero para gatos es el servicio de mantenimiento de SanRoque con cosmética Velox. Incluye doble baño (baño + enjuague / baño + enjuague), secado y cepillado, corte de uñas, limpieza de oídos, limpieza dental y limpieza facial con Hydra Extra Soft Facial Shampoo. No incluye corte de peluquería ni sesiones de desenredo.",
+  },
+  {
+    question: "¿Dónde veo las tarifas de los servicios para gatos?",
+    answer:
+      "En esta página, en la sección Lista de Precios, están las tarifas de los cuatro servicios felinos de SanRoque (SanRoquero, Rockstar, Superstar y Shanti) para gatos de manto corto y de manto medio o largo. Si tienes dudas sobre el manto de tu michi, escribe al WhatsApp de tu sede en Bogotá y te ayudamos a elegir.",
   },
 ]
 

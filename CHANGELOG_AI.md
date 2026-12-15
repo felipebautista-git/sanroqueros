@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-15] - SEO diario: enlaces a servicios desde cada artículo, alt de imagen principal del CMS, preguntas frecuentes de tarifas en /perros y /gatos; artículo de higiene dental como borrador (ver docs/seo-diario/2026-12-15.md)
+
 ## [2026-12-15] - Blog: 7 artículos nuevos publicados (del 8 al 14 de diciembre) y /api/blog sin el límite de 10 posts que ocultaba los más antiguos
 
 ## [2026-12-14] - SEO diario: las dos sedes (Cedritos y Santa Bárbara) en JSON-LD, preguntas frecuentes y llms.txt; corrige rondas anteriores que mostraban una sola sede (ver docs/seo-diario/2026-12-14.md)

@@ -44,3 +44,8 @@
 | 2026-12-14 | /blog/spa-para-perros-bogota-que-incluye-como-elegir | ¿Qué diferencia hay entre un spa para perros y una peluquería canina? |
 | 2026-12-14 | /blog/spa-para-perros-bogota-que-incluye-como-elegir | ¿Cada cuánto llevar a mi perro al spa? |
 | 2026-12-14 | /blog/spa-para-perros-bogota-que-incluye-como-elegir | ¿Dónde queda el spa para perros de SanRoque en Bogotá? |
+| 2026-12-15 | /perros | ¿Dónde veo las tarifas de los servicios para perros? |
+| 2026-12-15 | /gatos | ¿Dónde veo las tarifas de los servicios para gatos? |
+| 2026-12-15 | /blog/dientes-perro-cada-cuanto-cepillar-limpieza-dental | ¿Puedo usar pasta de dientes de humano en mi perro? |
+| 2026-12-15 | /blog/dientes-perro-cada-cuanto-cepillar-limpieza-dental | ¿Los snacks dentales reemplazan el cepillado? |
+| 2026-12-15 | /blog/dientes-perro-cada-cuanto-cepillar-limpieza-dental | ¿La limpieza dental del baño en SanRoque quita el sarro? |
