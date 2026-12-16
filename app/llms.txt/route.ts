@@ -1,7 +1,9 @@
-import { BUSINESS, SITE_URL } from "@/lib/seo"
+import { BUSINESS, CATS_FAQS, DOGS_FAQS, HOME_FAQS, SITE_URL, type Faq } from "@/lib/seo"
 import { getPublishedPosts } from "@/lib/published-posts"
 
 export const dynamic = "force-dynamic"
+
+const faqText = (faqs: Faq[]) => faqs.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")
 
 // Resumen en texto plano para asistentes de IA (formato llms.txt).
 export async function GET() {
@@ -25,11 +27,17 @@ export async function GET() {
 - [Gatos](${SITE_URL}/gatos): baño, grooming y spa felino con técnicas Fear Free y sin jaulas; incluye OzoneGlow para michis.
 - OzoneGlow: experiencia adicional de spa con vapor térmico, ozono y cromoterapia, como complemento del grooming.
 
-## Preguntas frecuentes
+## Preguntas frecuentes generales (${SITE_URL}/#preguntas-frecuentes)
 
-- [Generales: sede, horario, servicios y citas](${SITE_URL}/#preguntas-frecuentes)
-- [Perros](${SITE_URL}/perros#preguntas-frecuentes)
-- [Gatos](${SITE_URL}/gatos#preguntas-frecuentes)
+${faqText(HOME_FAQS)}
+
+## Preguntas frecuentes sobre perros (${SITE_URL}/perros#preguntas-frecuentes)
+
+${faqText(DOGS_FAQS)}
+
+## Preguntas frecuentes sobre gatos (${SITE_URL}/gatos#preguntas-frecuentes)
+
+${faqText(CATS_FAQS)}
 
 ## Guías del blog
 

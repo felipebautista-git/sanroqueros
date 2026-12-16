@@ -49,3 +49,7 @@
 | 2026-12-15 | /blog/dientes-perro-cada-cuanto-cepillar-limpieza-dental | ¿Puedo usar pasta de dientes de humano en mi perro? |
 | 2026-12-15 | /blog/dientes-perro-cada-cuanto-cepillar-limpieza-dental | ¿Los snacks dentales reemplazan el cepillado? |
 | 2026-12-15 | /blog/dientes-perro-cada-cuanto-cepillar-limpieza-dental | ¿La limpieza dental del baño en SanRoque quita el sarro? |
+| 2026-12-16 | /perros | ¿A qué edad puede ir un cachorro a la peluquería? |
+| 2026-12-16 | /blog/primera-visita-cachorro-peluqueria-edad-como-preparar | ¿Puedo bañar a mi cachorro en casa antes de sus vacunas? |
+| 2026-12-16 | /blog/primera-visita-cachorro-peluqueria-edad-como-preparar | ¿La primera visita a la peluquería debe incluir corte de pelo? |
+| 2026-12-16 | /blog/primera-visita-cachorro-peluqueria-edad-como-preparar | ¿Qué debo contar al agendar la primera cita de mi cachorro en SanRoque? |

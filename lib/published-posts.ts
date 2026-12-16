@@ -1,7 +1,14 @@
 import { getPayload } from "payload"
 import config from "@/payload.config"
 
-export type PostSummary = { slug: string; title: string; excerpt?: string; updatedAt?: string; date?: string }
+export type PostSummary = {
+  slug: string
+  title: string
+  excerpt?: string
+  updatedAt?: string
+  date?: string
+  mainImage?: { file?: any; imageUrl?: string; alt?: string }
+}
 
 /** Posts publicados (más recientes primero). Si la BD no responde en 3 s, devuelve []. */
 export async function getPublishedPosts(limit = 500, depth = 0): Promise<PostSummary[]> {

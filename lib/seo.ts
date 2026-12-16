@@ -138,6 +138,11 @@ export const DOGS_FAQS: Faq[] = [
     answer:
       "En esta página, en la sección Lista de Precios, están las tarifas de SanRoquero, Rockstar, Superstar y Shanti Pet Spa según el tamaño y el tipo de manto de tu perro. Si no sabes qué manto tiene, usa el Identificador de Tipo de Manto o escribe al WhatsApp de tu sede de SanRoque para que te orienten.",
   },
+  {
+    question: "¿A qué edad puede ir un cachorro a la peluquería?",
+    answer:
+      "Lo recomendable es esperar a que el veterinario confirme que su vacunación inicial está completa, que suele terminar hacia las 16 semanas (unos 4 meses). La primera visita conviene que sea corta y sin corte, para que se acostumbre al baño y al secador. Antes de agendar en SanRoque, cuéntanos su edad y vacunas por WhatsApp.",
+  },
 ]
 
 export const CATS_FAQS: Faq[] = [

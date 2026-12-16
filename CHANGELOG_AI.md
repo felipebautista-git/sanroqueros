@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-16] - SEO diario: llms.txt con el texto de las 23 preguntas frecuentes, sitemap con imágenes, pregunta frecuente de cachorros en /perros; artículo de cachorros como borrador (ver docs/seo-diario/2026-12-16.md)
+
 ## [2026-12-15] - SEO diario: enlaces a servicios desde cada artículo, alt de imagen principal del CMS, preguntas frecuentes de tarifas en /perros y /gatos; artículo de higiene dental como borrador (ver docs/seo-diario/2026-12-15.md)
 
 ## [2026-12-15] - Blog: 7 artículos nuevos publicados (del 8 al 14 de diciembre) y /api/blog sin el límite de 10 posts que ocultaba los más antiguos
