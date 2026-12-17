@@ -53,3 +53,7 @@
 | 2026-12-16 | /blog/primera-visita-cachorro-peluqueria-edad-como-preparar | ¿Puedo bañar a mi cachorro en casa antes de sus vacunas? |
 | 2026-12-16 | /blog/primera-visita-cachorro-peluqueria-edad-como-preparar | ¿La primera visita a la peluquería debe incluir corte de pelo? |
 | 2026-12-16 | /blog/primera-visita-cachorro-peluqueria-edad-como-preparar | ¿Qué debo contar al agendar la primera cita de mi cachorro en SanRoque? |
+| 2026-12-17 | /gatos | ¿SanRoque atiende gatos de pelo largo como el persa? |
+| 2026-12-17 | /blog/limpiar-oidos-perro-cada-cuanto-senales-otitis | ¿Puedo usar hisopos para limpiar los oídos de mi perro? |
+| 2026-12-17 | /blog/limpiar-oidos-perro-cada-cuanto-senales-otitis | ¿Por qué mi perro sacude mucho la cabeza? |
+| 2026-12-17 | /blog/limpiar-oidos-perro-cada-cuanto-senales-otitis | ¿La limpieza de oídos del baño en SanRoque sirve si mi perro tiene otitis? |

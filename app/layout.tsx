@@ -137,7 +137,7 @@ export default function RootLayout({
     }
   })() : undefined
   return (
-    <html lang="es" className={`${moonglade.variable} ${helveticaNeue.variable}`}>
+    <html lang="es-CO" className={`${moonglade.variable} ${helveticaNeue.variable}`}>
       <head>
         {/* Preconnect para acelerar la descarga de imágenes del Blob en LCP */}
         {blobOrigin && <link rel="preconnect" href={blobOrigin} crossOrigin="anonymous" />}

@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-17] - SEO diario: idioma es-CO, contactPoint por sede, pregunta frecuente de gatos de pelo largo; artículo publicado sobre limpieza de oídos (ver docs/seo-diario/2026-12-17.md)
+
 ## [2026-12-16] - SEO diario: llms.txt con el texto de las 23 preguntas frecuentes, sitemap con imágenes, pregunta frecuente de cachorros en /perros; artículo de cachorros como borrador (ver docs/seo-diario/2026-12-16.md)
 
 ## [2026-12-15] - SEO diario: enlaces a servicios desde cada artículo, alt de imagen principal del CMS, preguntas frecuentes de tarifas en /perros y /gatos; artículo de higiene dental como borrador (ver docs/seo-diario/2026-12-15.md)

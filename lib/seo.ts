@@ -181,6 +181,11 @@ export const CATS_FAQS: Faq[] = [
     answer:
       "En esta página, en la sección Lista de Precios, están las tarifas de los cuatro servicios felinos de SanRoque (SanRoquero, Rockstar, Superstar y Shanti) para gatos de manto corto y de manto medio o largo. Si tienes dudas sobre el manto de tu michi, escribe al WhatsApp de tu sede en Bogotá y te ayudamos a elegir.",
   },
+  {
+    question: "¿SanRoque atiende gatos de pelo largo como el persa?",
+    answer:
+      "Sí. El identificador de manto de la página de gatos de SanRoque incluye razas de pelo largo como el persa, el angora y el ragdoll, y la lista de precios separa manto corto y manto medio o largo. Para michis de pelo largo, el servicio Rockstar suma corte de peluquería felina o deslanado especializado según el estilo.",
+  },
 ]
 
 /** Servicios de una página (perros o gatos) como JSON-LD Service + catálogo. */
@@ -260,6 +265,15 @@ export function localBusinessJsonLd() {
         award: "Mejor Spa y Peluquería en Bogotá – 6° Premios PetIndustry 2025",
         knowsAbout: ["Grooming para perros", "Grooming para gatos", "Peluquería canina", "Spa para mascotas"],
         department: sedes.map((x) => ({ "@id": x["@id"] })),
+        contactPoint: BUSINESS.sedes.map((sede) => ({
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          name: sede.name,
+          telephone: sede.telephone,
+          url: sede.whatsapp,
+          areaServed: "CO",
+          availableLanguage: "es",
+        })),
       },
       ...sedes,
     ],
