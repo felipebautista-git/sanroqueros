@@ -57,3 +57,7 @@
 | 2026-12-17 | /blog/limpiar-oidos-perro-cada-cuanto-senales-otitis | ¿Puedo usar hisopos para limpiar los oídos de mi perro? |
 | 2026-12-17 | /blog/limpiar-oidos-perro-cada-cuanto-senales-otitis | ¿Por qué mi perro sacude mucho la cabeza? |
 | 2026-12-17 | /blog/limpiar-oidos-perro-cada-cuanto-senales-otitis | ¿La limpieza de oídos del baño en SanRoque sirve si mi perro tiene otitis? |
+| 2026-12-18 | /perros | ¿SanRoque atiende perros grandes y gigantes? |
+| 2026-12-18 | /blog/grooming-perros-mayores-senior-bano-cuidados | ¿Cada cuánto bañar a un perro mayor? |
+| 2026-12-18 | /blog/grooming-perros-mayores-senior-bano-cuidados | ¿Puede ir a la peluquería un perro con artritis? |
+| 2026-12-18 | /blog/grooming-perros-mayores-senior-bano-cuidados | ¿Qué debo contar al agendar el grooming de mi perro mayor en SanRoque? |

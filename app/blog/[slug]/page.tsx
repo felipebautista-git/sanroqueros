@@ -42,6 +42,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     datePublished: post.date,
     dateModified: post.updatedAt || post.date,
     inLanguage: "es-CO",
+    ...(post.category ? { articleSection: post.category } : {}),
     mainEntityOfPage: postUrl,
     url: postUrl,
     image: imageSrc ? new URL(imageSrc, SITE_URL).toString() : undefined,

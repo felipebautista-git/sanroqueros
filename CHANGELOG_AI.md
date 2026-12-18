@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-18] - SEO diario: /links como canónica (también para /redes) y en el sitemap, articleSection en artículos, pregunta frecuente de perros grandes; artículo publicado sobre perros mayores (ver docs/seo-diario/2026-12-18.md)
+
 ## [2026-12-17] - SEO diario: idioma es-CO, contactPoint por sede, pregunta frecuente de gatos de pelo largo; artículo publicado sobre limpieza de oídos (ver docs/seo-diario/2026-12-17.md)
 
 ## [2026-12-16] - SEO diario: llms.txt con el texto de las 23 preguntas frecuentes, sitemap con imágenes, pregunta frecuente de cachorros en /perros; artículo de cachorros como borrador (ver docs/seo-diario/2026-12-16.md)

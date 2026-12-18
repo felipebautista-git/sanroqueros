@@ -143,6 +143,11 @@ export const DOGS_FAQS: Faq[] = [
     answer:
       "Lo recomendable es esperar a que el veterinario confirme que su vacunación inicial está completa, que suele terminar hacia las 16 semanas (unos 4 meses). La primera visita conviene que sea corta y sin corte, para que se acostumbre al baño y al secador. Antes de agendar en SanRoque, cuéntanos su edad y vacunas por WhatsApp.",
   },
+  {
+    question: "¿SanRoque atiende perros grandes y gigantes?",
+    answer:
+      "Sí. La lista de precios de SanRoque tiene categorías para perros grandes y gigantes, tanto de manto corto como de manto medio y largo, en los cuatro servicios: SanRoquero, Rockstar, Superstar y Shanti Pet Spa. Si tienes dudas sobre la categoría de tu perro, usa el Identificador de Tipo de Manto o escríbenos por WhatsApp.",
+  },
 ]
 
 export const CATS_FAQS: Faq[] = [
