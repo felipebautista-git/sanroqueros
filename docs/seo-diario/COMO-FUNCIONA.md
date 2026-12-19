@@ -1,0 +1,24 @@
+# Cómo trabaja la ronda SEO diaria
+
+Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; esto es lo que hay que saber).
+
+## Comandos
+- Listar posts (publicados y borradores): `NODE_ENV=production npx --yes tsx scripts/list-posts.ts`
+- Crear o actualizar un post desde JSON (nunca borra): `NODE_ENV=production npx --yes tsx scripts/upsert-post.ts docs/seo-diario/AAAA-MM-DD-blog.json`. Formato: ver cualquier `docs/seo-diario/*-blog.json` (bloques `p`, `h2`, `h3`, `ul`, `ol`; `published: true`; fecha `AAAA-MM-DDT17:00:00.000Z`).
+- Prueba local: `pnpm run build`, luego `PORT=3123 pnpm start` en segundo plano. Para apagarlo usa `pkill -f next-server`: `pkill -f "next start"` deja vivo el proceso hijo, el puerto queda ocupado y las pruebas siguientes leen una versión vieja.
+
+## Datos del negocio (verificados)
+- Dos sedes en Bogotá:
+  - **Santa Bárbara:** Calle 118 #15-45, WhatsApp +57 312 311 4435, lunes a sábado de 8:00 a 18:00, parqueadero.
+  - **Cedritos:** Calle 140 #17A-13, WhatsApp +57 315 443 3109. Horario sin confirmar: no lo publiques.
+- Premio "Mejor Spa y Peluquería en Bogotá – 6° Premios PetIndustry 2025"; certificación Fear Free; espacios libres de jaulas.
+- Los servicios, sus contenidos y la cosmética de cada uno están en `lib/seo.ts` (preguntas frecuentes de home, /perros y /gatos). No afirmes nada de un servicio que no esté ahí o en las páginas /perros y /gatos. Ejemplos ya corregidos: el Shanti para perros no lista cepillado ni uñas; no consta que el equipo avise de anomalías en la piel; no consta servicio veterinario ni a domicilio; no sabemos qué es "GuauWash".
+
+## Fuentes de datos
+- Search Console: el conector no tiene suscripción; el equipo comparte exportaciones manuales (`docs/seo-diario/gsc-*.md`).
+- Codex: hasta ahora no disponible (401 y cuota agotada); si falla, dilo en una línea y sigue.
+
+## Pendientes que dependen del equipo
+- 404 real para artículos inexistentes (hoy devuelven 200 con noindex por `app/loading.tsx`).
+- Horario de Cedritos; mostrar las dos sedes en el pie de página y en los botones de agendar.
+- Textos de ejemplo del CMS en las tarjetas de servicios y el título duplicado "Blog SANROQUESANROQUE".
