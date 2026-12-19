@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 import { FaqSection } from "@/components/faq-section"
 import { RelatedGuides } from "@/components/related-guides"
-import { CATS_FAQS, OG_IMAGES, SITE_URL, jsonLdString, ogImage, servicesJsonLd } from "@/lib/seo"
+import { breadcrumbJsonLd, CATS_FAQS, OG_IMAGES, SITE_URL, jsonLdString, ogImage, servicesJsonLd } from "@/lib/seo"
 
 const title = "Peluquería y grooming para gatos en Bogotá | SANROQUE"
 const description = "Baño, grooming y spa para gatos en Bogotá con manejo tranquilo y sin jaulas. Conoce los servicios felinos de SanRoque en la Calle 118 #15-45 y agenda por WhatsApp."
@@ -26,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(services) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([["Inicio", "/"], ["Gatos", "/gatos"]])) }} />
       {children}
       <RelatedGuides title="Guías para el cuidado de tu gato" slugs={["grooming-para-gatos-que-incluye", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "navidad-mascotas-comida-adornos-peligrosos"]} />
       <FaqSection faqs={CATS_FAQS} />

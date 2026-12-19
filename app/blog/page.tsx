@@ -1,6 +1,6 @@
 import { BlogPageClient } from "@/components/blog-page-client"
 import { getPublishedPosts } from "@/lib/published-posts"
-import { blogItemListJsonLd, jsonLdString } from "@/lib/seo"
+import { blogItemListJsonLd, breadcrumbJsonLd, jsonLdString } from "@/lib/seo"
 
 export const dynamic = "force-dynamic"
 
@@ -14,6 +14,7 @@ export default async function BlogPage() {
       {posts.length > 0 ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(blogItemListJsonLd(posts)) }} />
       ) : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([["Inicio", "/"], ["Blog", "/blog"]])) }} />
       <BlogPageClient initialPosts={posts} />
     </>
   )

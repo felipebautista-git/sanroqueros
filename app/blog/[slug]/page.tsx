@@ -40,7 +40,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.updatedAt || post.date,
+    dateModified: post.updatedAt && post.date && new Date(post.updatedAt) > new Date(post.date) ? post.updatedAt : post.date || post.updatedAt,
     inLanguage: "es-CO",
     ...(post.category ? { articleSection: post.category } : {}),
     mainEntityOfPage: postUrl,
@@ -218,6 +218,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: `${baseUrl}/blog/${slug}`,
       type: 'article',
+      locale: 'es_CO',
+      siteName: 'SANROQUE',
+      ...(post?.date ? { publishedTime: post.date } : {}),
+      ...(post?.updatedAt || post?.date
+        ? { modifiedTime: post.updatedAt && post.date && new Date(post.updatedAt) > new Date(post.date) ? post.updatedAt : post.date || post.updatedAt }
+        : {}),
+      ...(post?.category ? { section: post.category } : {}),
       images: og ? [{ url: og, width: 1200, height: 630, alt: post?.title || 'SANROQUE' }] : undefined,
     },
     twitter: {

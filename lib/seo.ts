@@ -148,6 +148,11 @@ export const DOGS_FAQS: Faq[] = [
     answer:
       "Sí. La lista de precios de SanRoque tiene categorías para perros grandes y gigantes, tanto de manto corto como de manto medio y largo, en los cuatro servicios: SanRoquero, Rockstar, Superstar y Shanti Pet Spa. Si tienes dudas sobre la categoría de tu perro, usa el Identificador de Tipo de Manto o escríbenos por WhatsApp.",
   },
+  {
+    question: "¿Qué servicio sirve si mi perro bota mucho pelo?",
+    answer:
+      "El SanRoquero es el cuidado esencial para la muda: incluye doble baño con cosmética Velox, secado y cepillado, que ayudan a retirar el pelo muerto, además de uñas, oídos, limpieza dental y facial. Si además quieres corte de peluquería, elige el Rockstar. No conviene rapar a un perro de doble manto: es mejor cepillarlo con frecuencia.",
+  },
 ]
 
 export const CATS_FAQS: Faq[] = [
@@ -315,4 +320,18 @@ export function blogItemListJsonLd(posts: { slug: string; title: string }[]) {
 /** Serializa JSON-LD de forma segura para incrustarlo en <script>. */
 export function jsonLdString(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c")
+}
+
+/** BreadcrumbList JSON-LD a partir de pares [nombre, ruta]. */
+export function breadcrumbJsonLd(items: Array<[string, string]>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: new URL(path, SITE_URL).toString(),
+    })),
+  }
 }

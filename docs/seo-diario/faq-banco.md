@@ -61,3 +61,7 @@
 | 2026-12-18 | /blog/grooming-perros-mayores-senior-bano-cuidados | ¿Cada cuánto bañar a un perro mayor? |
 | 2026-12-18 | /blog/grooming-perros-mayores-senior-bano-cuidados | ¿Puede ir a la peluquería un perro con artritis? |
 | 2026-12-18 | /blog/grooming-perros-mayores-senior-bano-cuidados | ¿Qué debo contar al agendar el grooming de mi perro mayor en SanRoque? |
+| 2026-12-19 | /perros | ¿Qué servicio sirve si mi perro bota mucho pelo? |
+| 2026-12-19 | /blog/perro-bota-mucho-pelo-muda-cepillado | ¿Es normal que mi perro bote mucho pelo? |
+| 2026-12-19 | /blog/perro-bota-mucho-pelo-muda-cepillado | ¿Qué cepillo sirve para un perro que bota mucho pelo? |
+| 2026-12-19 | /blog/perro-bota-mucho-pelo-muda-cepillado | ¿Puedo rapar a mi perro de doble manto para que no bote pelo? |
