@@ -40,7 +40,11 @@ export async function Footer() {
   const ubicacion = siteSettings?.ubicacion
 
   const enlacesRapidos = footer?.enlacesRapidos || []
-  const enlacesLegales = footer?.enlacesLegales || []
+  // Los términos y condiciones siempre se enlazan, aunque el CMS no los tenga en la lista
+  const enlacesLegales = [...(footer?.enlacesLegales || [])]
+  if (!enlacesLegales.some((l: any) => l?.url === '/terminos')) {
+    enlacesLegales.push({ label: 'Términos y condiciones', url: '/terminos' })
+  }
   const descripcion = footer?.descripcion
   const insignia = footer?.insignia
 

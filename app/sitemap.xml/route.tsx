@@ -26,6 +26,7 @@ export async function GET() {
     { loc: `${SITE_URL}/gatos`, lastmod: now, changefreq: "weekly", priority: "0.8", image: `${SITE_URL}${OG_IMAGES.gatos}` },
     { loc: `${SITE_URL}/blog`, lastmod: now, changefreq: "daily", priority: "0.7" },
     { loc: `${SITE_URL}/links`, lastmod: now, changefreq: "monthly", priority: "0.5" },
+    { loc: `${SITE_URL}/terminos`, lastmod: now, changefreq: "yearly", priority: "0.3" },
   ]
 
   const posts = await getPublishedPosts()
