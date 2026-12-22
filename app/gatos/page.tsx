@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge"
 import { CheckCircle, Sparkles, MessageCircle, Info } from "lucide-react"
 import Link from "next/link"
+import { SHOW_SERVICES } from "@/lib/site-flags"
 import { useEffect, useMemo, useState } from "react"
 
 export default function GatosPage() {
@@ -162,6 +163,7 @@ export default function GatosPage() {
         </div>
       </section>
 
+    {SHOW_SERVICES && (
       <section id="servicios" className="py-12 md:py-16 bg-black">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10 md:mb-16">
@@ -419,6 +421,7 @@ export default function GatosPage() {
           </div>
         </div>
       </section>
+    )}
 
     <section id="identificar-manto" className="py-12 md:py-16 bg-gradient-to-br from-gray-900 to-black">
         <div className="container mx-auto px-4">

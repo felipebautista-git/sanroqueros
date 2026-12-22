@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { CheckCircle, Sparkles, MessageCircle, Info } from "lucide-react"
 import Link from "next/link"
+import { SHOW_SERVICES } from "@/lib/site-flags"
 import { useEffect, useMemo, useState } from "react"
 
 export default function PerrosPage() {
@@ -168,7 +169,7 @@ export default function PerrosPage() {
                   className="bg-gradient-to-r from-[#FFE550] to-[#FFB1BE] hover:from-[#FFE550]/90 hover:to-[#FFB1BE]/90 text-black font-bold text-sm px-6 py-3 transform hover:scale-105 transition-all duration-300 shadow-2xl"
                   asChild
                 >
-                  <Link href={cms?.hero?.primaryCtaHref || '#servicios'}>{cms?.hero?.primaryCtaLabel}</Link>
+                  <Link href={!SHOW_SERVICES && (!cms?.hero?.primaryCtaHref || cms.hero.primaryCtaHref === '#servicios') ? '#identificar-manto' : (cms?.hero?.primaryCtaHref || '#servicios')}>{cms?.hero?.primaryCtaLabel}</Link>
                 </Button>
                 <Button
                   size="lg"
@@ -184,6 +185,7 @@ export default function PerrosPage() {
         </div>
       </section>
 
+    {SHOW_SERVICES && (
     <section id="servicios" className="py-12 md:py-16 bg-black">
         <div className="container mx-auto px-4">
       <div className="text-center mb-10 md:mb-16">
@@ -441,6 +443,7 @@ export default function PerrosPage() {
           </div>
         </div>
       </section>
+    )}
 
     <section id="identificar-manto" className="py-12 md:py-16 bg-gradient-to-br from-gray-900 to-black">
         <div className="container mx-auto px-4">
