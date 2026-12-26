@@ -452,8 +452,7 @@ export default function PerrosPage() {
               ¿No sabes qué tipo de manto es tu woofie?
             </h2>
             <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-              Selecciona la raza de tu mascota y te ayudaremos a identificar su tipo de manto para recomendarte el mejor
-              servicio y precio
+              Selecciona la raza de tu mascota y te ayudaremos a identificar su tipo de manto {SHOW_SERVICES ? 'para recomendarte el mejor servicio y precio' : 'y orientarte sobre sus cuidados'}
             </p>
           </div>
 
@@ -515,7 +514,8 @@ export default function PerrosPage() {
                           </div>
                         </div>
 
-                        {(() => {
+                        {SHOW_SERVICES ? (
+                        (() => {
                           const size = getBreedSize(selectedBreed)
                           const norm = (size || '').normalize('NFD').replace(/\p{Diacritic}/gu, '')
                           const prices: any = (priceMap as any)?.[coatType]?.[norm]
@@ -545,7 +545,14 @@ export default function PerrosPage() {
                               </div>
                             </div>
                           ) : null
-                        })()}
+                        })()
+                        ) : (
+                          <div className="min-w-0 bg-gradient-to-r from-gray-800 to-gray-700 rounded-2xl p-6 shadow-2xl border border-[#88D3EE]/30 flex flex-col justify-center gap-4">
+                            <h4 className="font-bold text-lg md:text-xl text-white break-words">💬 ¿Qué cuidado necesita {selectedBreed}?</h4>
+                            <p className="text-gray-300 text-base leading-relaxed">Escríbenos por WhatsApp y te orientamos según el tamaño y el tipo de manto de tu perro.</p>
+                            <a href={`https://wa.me/573123114435?text=${encodeURIComponent(`Hola SANROQUE, quiero orientación para mi perro (${selectedBreed}).`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center rounded-xl bg-gradient-to-r from-[#FFE550] to-[#FFB1BE] text-black font-bold py-3 px-4 hover:opacity-90">Escribir por WhatsApp</a>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -556,6 +563,7 @@ export default function PerrosPage() {
         </div>
       </section>
 
+    {SHOW_SERVICES && (
     <section className="py-12 md:py-16 bg-gradient-to-b from-black to-gray-900">
         <div className="container mx-auto px-4">
       <div className="text-center mb-10 md:mb-16">
@@ -642,6 +650,7 @@ export default function PerrosPage() {
           </div>
         </div>
       </section>
+    )}
 
     </main>
   )

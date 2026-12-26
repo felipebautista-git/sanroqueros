@@ -4,6 +4,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import { MapPin, Phone, Clock, Car, Sparkles, Navigation, Copy, Check, MessageCircle, Heart } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { SHOW_SERVICES } from "@/lib/site-flags"
 
 export function NewHeadquartersSection() {
   const [copied, setCopied] = useState(false)
@@ -194,6 +195,7 @@ export function NewHeadquartersSection() {
               <span>Agendar Cita en la Nueva Sede</span>
             </a>
 
+            {SHOW_SERVICES && (
             <a
               href="#ozone-glow"
               className="inline-flex items-center justify-center gap-2.5 bg-[#141414] hover:bg-white/10 active:scale-98 text-white border-2 border-white/25 hover:border-white font-bold text-base px-8 py-4.5 rounded-2xl transition-all duration-300 hover:scale-[1.02]"
@@ -201,6 +203,7 @@ export function NewHeadquartersSection() {
               <Sparkles className="w-5 h-5 text-[#FFE550]" />
               <span>Conocer Nuevo Servicio OzoneGlow</span>
             </a>
+            )}
           </div>
         </motion.div>
       </div>

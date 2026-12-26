@@ -16,6 +16,7 @@ import { ContactSection } from "@/components/contact-section"
 import { HomeFaqSection } from "@/components/home-faq-section"
 import type { Metadata } from "next"
 import { jsonLdString, localBusinessJsonLd, websiteJsonLd } from "@/lib/seo"
+import { SHOW_SERVICES } from "@/lib/site-flags"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -49,7 +50,7 @@ export default function HomePage() {
 
       {/* Nuevo Servicio: OzoneGlow */}
       <div className="h-px bg-gradient-to-r from-transparent via-brand-yellow/40 to-transparent"></div>
-      <OzoneGlowSection />
+      {SHOW_SERVICES ? <OzoneGlowSection /> : null}
 
       <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
       <div className="bg-gray-100">

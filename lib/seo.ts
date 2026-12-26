@@ -9,7 +9,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.sanroq
 export const BUSINESS = {
   name: "SANROQUE",
   description:
-    "Spa y peluquería boutique para perros y gatos en Bogotá: baño, grooming, peluquería y experiencias de spa como OzoneGlow. Dos sedes: Cedritos (Calle 140) y Santa Bárbara (Calle 118).",
+    "Spa y peluquería boutique para perros y gatos en Bogotá: baño, grooming, peluquería y experiencias de spa" +
+    (SHOW_SERVICES ? " como OzoneGlow" : "") +
+    ". Dos sedes: Cedritos (Calle 140) y Santa Bárbara (Calle 118).",
   locality: "Bogotá",
   region: "Bogotá D.C.",
   country: "CO",

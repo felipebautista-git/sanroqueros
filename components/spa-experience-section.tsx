@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Play, Sparkles } from "lucide-react"
+import { SHOW_SERVICES } from "@/lib/site-flags"
 
 type MediaRef = { url?: string }
 type Rich = any
@@ -90,7 +91,9 @@ export function SpaExperienceSection() {
     { title: 'Masajes Especializados', image: '/images/dog-head-massage.webp', description: 'Técnicas profesionales para relajar músculos y reducir el estrés' },
     { title: 'Ambiente Profesional', image: '/images/spa-reception.webp', description: 'Instalaciones de primera clase sin jaulas en nuestra nueva sede' },
   ]
-  const experiences: ExpItem[] = data?.experiences?.length ? data.experiences : defaultExperiences
+  const experiences: ExpItem[] = (data?.experiences?.length ? data.experiences : defaultExperiences).filter(
+    (e: ExpItem) => SHOW_SERVICES || !/ozone/i.test(`${e?.title ?? ''} ${e?.description ?? ''}`)
+  )
 
   return (
     <section className="py-20 bg-white">

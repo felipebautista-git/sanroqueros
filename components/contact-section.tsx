@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { MessageCircle, Send, MapPin, Clock, Phone } from "lucide-react"
+import { SHOW_SERVICES } from "@/lib/site-flags"
 
 export function ContactSection() {
   const [section, setSection] = useState<{ title?: string; highlight?: string; description?: string; services?: { label: string; value: string }[]; whyUs?: { text: string }[] }>({})
@@ -94,7 +95,9 @@ Me gustaría agendar una cita para mi mascota.`
     { label: "Grooming & Peluquería", value: "Grooming" },
     { label: "Baño Terapéutico", value: "Baño Terapéutico" },
   ]
-  const availableServices = (section.services && section.services.length > 0) ? section.services : defaultServices
+  const availableServices = ((section.services && section.services.length > 0) ? section.services : defaultServices).filter(
+    (s: any) => SHOW_SERVICES || !/ozone/i.test(`${s?.label ?? ''} ${s?.value ?? ''}`)
+  )
 
   return (
     <section id="contacto" className="py-20 bg-brand-black">
