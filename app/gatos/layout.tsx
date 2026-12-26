@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, CATS_FAQS, OG_IMAGES, SITE_URL, jsonLdString, ogImage
 import { SHOW_SERVICES } from "@/lib/site-flags"
 
 const title = "Peluquería y grooming para gatos en Bogotá | SANROQUE"
-const description = "Baño, grooming y spa para gatos en Bogotá con manejo tranquilo y sin jaulas. Conoce los servicios felinos de SanRoque en la Calle 118 #15-45 y agenda por WhatsApp."
+const description = "Baño, grooming y spa para gatos en Bogotá con manejo tranquilo y sin jaulas. Sedes de SanRoque en Cedritos (Calle 140) y Santa Bárbara (Calle 118)."
 
 export const metadata: Metadata = {
   title,
@@ -29,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {SHOW_SERVICES ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(services) }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([["Inicio", "/"], ["Gatos", "/gatos"]])) }} />
       {children}
-      <RelatedGuides title="Guías para el cuidado de tu gato" slugs={["grooming-para-gatos-que-incluye", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "navidad-mascotas-comida-adornos-peligrosos"].filter((s) => SHOW_SERVICES || !s.includes("ozoneglow"))} />
+      <RelatedGuides title="Guías para el cuidado de tu gato" slugs={["grooming-para-gatos-que-incluye", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "gato-nervioso-peluqueria-bano-como-calmarlo", "bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario", "polvora-mascotas-diciembre-bogota", "navidad-mascotas-comida-adornos-peligrosos"].filter((s) => SHOW_SERVICES || !s.includes("ozoneglow"))} />
       <FaqSection faqs={CATS_FAQS} />
     </>
   )

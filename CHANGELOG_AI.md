@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-26] - SEO diario: 4 preguntas frecuentes nuevas de cuidados (1 en /perros, 3 en /gatos), descripciones con las dos sedes y enlaces a guías por raza y de gatos (ver docs/seo-diario/2026-12-26.md)
+
 ## [2026-12-19] - SEO diario: BreadcrumbList en /perros, /gatos y /blog, metadatos OG de artículo (fechas y sección), pregunta frecuente de muda en /perros; artículo publicado sobre la caída de pelo en perros (ver docs/seo-diario/2026-12-19.md)
 
 ## [2026-12-18] - SEO diario: /links como canónica (también para /redes) y en el sitemap, articleSection en artículos, pregunta frecuente de perros grandes; artículo publicado sobre perros mayores (ver docs/seo-diario/2026-12-18.md)

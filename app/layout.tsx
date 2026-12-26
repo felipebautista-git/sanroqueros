@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Metadatos automáticos por defecto
   const siteName = settings?.nombreComercial || "SANROQUE"
   const title = `Spa y peluquería para perros y gatos en Bogotá | ${siteName}`
-  const description = "Grooming, baño y spa para perros y gatos en Bogotá, en una sede libre de jaulas en la Calle 118 #15-45. " + (SHOW_SERVICES ? "Servicios SanRoquero, Rockstar y OzoneGlow. " : "") + "Agenda por WhatsApp."
+  const description = "Grooming, baño y spa para perros y gatos en Bogotá, sin jaulas. Sedes en Cedritos (Calle 140) y Santa Bárbara (Calle 118). " + (SHOW_SERVICES ? "Servicios SanRoquero, Rockstar y OzoneGlow. " : "") + "Agenda por WhatsApp."
   const keywords = [
     "spa para perros",
     "peluquería canina",

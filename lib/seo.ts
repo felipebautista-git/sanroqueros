@@ -195,6 +195,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
         "Cepíllalo con frecuencia según su tipo de manto: el cepillado, un buen baño y un secado completo ayudan a retirar el pelo muerto durante la muda. No conviene rapar a un perro de doble manto. Si la caída es repentina o deja zonas sin pelo, consulta al veterinario. En SanRoque te orientamos por WhatsApp.",
     },
   },
+  {
+    question: "¿Cada cuánto debo bañar a mi perro?",
+    answer:
+      "La mayoría de los perros se sienten bien con un baño cada 3 a 6 semanas. Los de pelo largo o rizado suelen necesitarlo cada 3 a 4 semanas, y los de pelo corto pueden esperar entre 6 y 8. Si tu perro tiene un problema de piel, la frecuencia la define su veterinario.",
+  },
 ]
 
 const CATS_FAQ_ENTRIES: FaqEntry[] = [
@@ -248,6 +253,21 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
       answer:
         "Sí. El identificador de manto de esta página incluye razas de pelo largo como el persa, el angora y el ragdoll. Los michis de pelo largo necesitan cepillado frecuente para evitar nudos; escríbenos por WhatsApp a tu sede de SanRoque en Bogotá y te orientamos según el estado de su pelaje.",
     },
+  },
+  {
+    question: "¿Con qué frecuencia necesita baño un gato?",
+    answer:
+      "La mayoría de los gatos sanos no necesita baños frecuentes, porque se acicalan solos y les basta el cepillado regular. El baño ayuda cuando el gato se ensucia mucho, no logra asearse bien o lo indica el veterinario. En ese caso usa champú para gatos, agua tibia y sécalo por completo, sobre todo en el clima frío de Bogotá.",
+  },
+  {
+    question: "¿Qué hago si mi gato tiene nudos en el pelo?",
+    answer:
+      "No los cortes con tijeras: la piel del gato es muy delgada y es fácil herirla. Si el nudo es pequeño, sepáralo con los dedos y un peine, sin tirar. Si está pegado a la piel, le duele o hay varios, busca ayuda profesional; si ves heridas o enrojecimiento, llévalo primero al veterinario.",
+  },
+  {
+    question: "¿Cómo preparo a mi gato para su visita a SanRoque?",
+    answer:
+      "Deja la transportadora abierta en casa varios días antes, con una manta que huela a él y premios adentro. El día de la cita, llévalo en la transportadora cerrada y cubierta con una toalla. Al agendar por WhatsApp en Cedritos o Santa Bárbara, cuéntanos su edad, su tipo de pelo y qué cosas lo asustan.",
   },
 ]
 

@@ -65,3 +65,25 @@
 | 2026-12-19 | /blog/perro-bota-mucho-pelo-muda-cepillado | ¿Es normal que mi perro bote mucho pelo? |
 | 2026-12-19 | /blog/perro-bota-mucho-pelo-muda-cepillado | ¿Qué cepillo sirve para un perro que bota mucho pelo? |
 | 2026-12-19 | /blog/perro-bota-mucho-pelo-muda-cepillado | ¿Puedo rapar a mi perro de doble manto para que no bote pelo? |
+| 2026-12-20 | /blog/gato-nervioso-peluqueria-bano-como-calmarlo | ¿Cómo calmar a un gato nervioso antes de la peluquería? |
+| 2026-12-20 | /blog/gato-nervioso-peluqueria-bano-como-calmarlo | ¿Puedo darle un tranquilizante a mi gato para bañarlo? |
+| 2026-12-20 | /blog/gato-nervioso-peluqueria-bano-como-calmarlo | ¿Qué servicio de SanRoque conviene para un gato nervioso? |
+| 2026-12-22 | /blog/peluqueria-shih-tzu-yorkshire-cepillado-bano-corte | ¿Cada cuánto llevar a un shih tzu a la peluquería? |
+| 2026-12-22 | /blog/peluqueria-shih-tzu-yorkshire-cepillado-bano-corte | ¿Se puede rapar a un yorkshire? |
+| 2026-12-22 | /blog/peluqueria-shih-tzu-yorkshire-cepillado-bano-corte | ¿Por qué mi shih tzu tiene manchas debajo de los ojos? |
+| 2026-12-23 | /blog/peluqueria-golden-retriever-bano-cepillado-corte | ¿Cada cuánto se baña un golden retriever? |
+| 2026-12-23 | /blog/peluqueria-golden-retriever-bano-cepillado-corte | ¿Qué corte se le hace a un golden retriever? |
+| 2026-12-23 | /blog/peluqueria-golden-retriever-bano-cepillado-corte | ¿Qué categoría tiene un golden retriever en la lista de precios de SanRoque? |
+| 2026-12-24 | /blog/limpiar-patas-perro-despues-del-paseo | ¿Puedo limpiar las patas de mi perro con toallitas húmedas para bebé? |
+| 2026-12-24 | /blog/limpiar-patas-perro-despues-del-paseo | ¿Hay que lavarle las patas al perro todos los días? |
+| 2026-12-24 | /blog/limpiar-patas-perro-despues-del-paseo | ¿Por qué mi perro se lame tanto las patas? |
+| 2026-12-25 | /blog/como-secar-perro-despues-del-bano-miedo-secador | ¿Puedo usar mi secador de pelo para secar a mi perro? |
+| 2026-12-25 | /blog/como-secar-perro-despues-del-bano-miedo-secador | ¿Es malo dejar que mi perro se seque solo? |
+| 2026-12-25 | /blog/como-secar-perro-despues-del-bano-miedo-secador | ¿Qué hago si mi perro le tiene miedo al secador de la peluquería? |
+| 2026-12-26 | /blog/peluqueria-schnauzer-corte-barba-bano | ¿Cada cuánto se le corta el pelo a un schnauzer? |
+| 2026-12-26 | /blog/peluqueria-schnauzer-corte-barba-bano | ¿Por qué huele mal la barba de mi schnauzer? |
+| 2026-12-26 | /blog/peluqueria-schnauzer-corte-barba-bano | ¿El schnauzer bota mucho pelo? |
+| 2026-12-26 | /perros | ¿Cada cuánto debo bañar a mi perro? |
+| 2026-12-26 | /gatos | ¿Con qué frecuencia necesita baño un gato? |
+| 2026-12-26 | /gatos | ¿Qué hago si mi gato tiene nudos en el pelo? |
+| 2026-12-26 | /gatos | ¿Cómo preparo a mi gato para su visita a SanRoque? |
