@@ -3,6 +3,7 @@ import type React from "react"
 import { FaqSection } from "@/components/faq-section"
 import { RelatedGuides } from "@/components/related-guides"
 import { breadcrumbJsonLd, DOGS_FAQS, OG_IMAGES, SITE_URL, jsonLdString, ogImage, servicesJsonLd } from "@/lib/seo"
+import { SHOW_SERVICES } from "@/lib/site-flags"
 
 const title = "Grooming canino y spa para perros en Bogotá | SANROQUE"
 const description = "Grooming canino, baño y peluquería para perros en Bogotá según raza y tipo de pelo. Servicios SanRoquero y Rockstar, sede libre de jaulas en la Calle 118 #15-45."
@@ -25,7 +26,7 @@ const services = servicesJsonLd({
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(services) }} />
+      {SHOW_SERVICES ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(services) }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([["Inicio", "/"], ["Perros", "/perros"]])) }} />
       {children}
       <RelatedGuides title="Guías para el cuidado de tu perro" slugs={["cada-cuanto-banar-a-tu-perro", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "polvora-mascotas-diciembre-bogota", "perro-bota-mucho-pelo-muda-cepillado", "nudos-pelo-perro-prevenir-cuando-ir-peluqueria"]} />

@@ -1,3 +1,5 @@
+import { SHOW_SERVICES } from "@/lib/site-flags"
+
 // Datos de SEO compartidos (URL canónica, negocio, preguntas frecuentes).
 // Las preguntas frecuentes se usan a la vez en el texto visible y en el JSON-LD
 // FAQPage, para que ambos sean idénticos.
@@ -48,6 +50,17 @@ export const BUSINESS = {
 
 export type Faq = { question: string; answer: string }
 
+// Preguntas que dependen de la sección de servicios (interruptor SHOW_SERVICES en lib/site-flags.ts).
+// soloConServicios: se oculta mientras los servicios estén ocultos.
+// sinServicios: versión que se muestra en su lugar mientras estén ocultos.
+type FaqEntry = Faq & { soloConServicios?: boolean; sinServicios?: Faq }
+
+function visibleFaqs(entries: FaqEntry[]): Faq[] {
+  return entries
+    .filter((f) => SHOW_SERVICES || !f.soloConServicios)
+    .map((f) => (!SHOW_SERVICES && f.sinServicios ? f.sinServicios : { question: f.question, answer: f.answer }))
+}
+
 // Imágenes Open Graph 1200x630 (public/images)
 export const OG_IMAGES = {
   home: "/images/og-sanroque.jpg",
@@ -59,7 +72,7 @@ export function ogImage(url: string, alt: string) {
   return [{ url, width: 1200, height: 630, alt }]
 }
 
-export const HOME_FAQS: Faq[] = [
+const HOME_FAQ_ENTRIES: FaqEntry[] = [
   {
     question: "¿Dónde quedan las sedes de SanRoque y cuál es su horario?",
     answer:
@@ -74,18 +87,30 @@ export const HOME_FAQS: Faq[] = [
     question: "¿A qué sede de SanRoque me conviene ir?",
     answer:
       "A la que te quede más cerca: Cedritos está en la Calle 140 #17A-13 y Santa Bárbara, la sede más nueva, en la Calle 118 #15-45, ambas en Bogotá. El servicio OzoneGlow se presenta en la sede de la Calle 118; si te interesa en Cedritos, pregunta antes por WhatsApp para confirmar disponibilidad.",
+    sinServicios: {
+      question: "¿A qué sede de SanRoque me conviene ir?",
+      answer:
+        "A la que te quede más cerca: Cedritos está en la Calle 140 #17A-13 y Santa Bárbara en la Calle 118 #15-45, ambas en Bogotá. La sede de la Calle 118 atiende de lunes a sábado de 8:00 a. m. a 6:00 p. m. y tiene parqueadero; para el horario de Cedritos, escribe al WhatsApp de esa sede.",
+    },
   },
   {
     question: "¿SanRoque atiende gatos además de perros?",
     answer:
       "Sí. En SanRoque atendemos perros y gatos en Bogotá, con servicios de baño, grooming y spa adaptados a cada especie. A los michis los manejamos con calma y respeto, en un ambiente libre de jaulas. En la página de gatos encuentras los servicios felinos y puedes elegir el ideal para tu gato.",
+    sinServicios: {
+      question: "¿SanRoque atiende gatos además de perros?",
+      answer:
+        "Sí. En SanRoque atendemos perros y gatos en Bogotá, con baño y grooming adaptados a cada especie. A los michis los manejamos con calma y respeto, en un ambiente libre de jaulas y con técnicas Fear Free. Escríbenos por WhatsApp a tu sede y te orientamos según el pelaje y el carácter de tu gato.",
+    },
   },
   {
+    soloConServicios: true,
     question: "¿Qué diferencia hay entre el servicio SanRoquero y el Rockstar?",
     answer:
       "El SanRoquero es el cuidado esencial: doble baño con cosmética Velox, secado, cepillado, corte de uñas, limpieza de oídos, limpieza dental y limpieza facial, sin corte de peluquería. El Rockstar incluye todo eso y suma el corte de peluquería profesional según la raza o el estilo, con cosmética Velox y Pelunos.",
   },
   {
+    soloConServicios: true,
     question: "¿Qué es OzoneGlow y con qué servicio se combina?",
     answer:
       "OzoneGlow es una experiencia adicional de spa de SanRoque que combina vapor térmico, ozono y cromoterapia. El vapor aporta humedad al manto, el ozono hace parte de un protocolo de higiene y cuidado de piel y pelaje, y la cromoterapia busca relajación. Se agrega como complemento del servicio de grooming.",
@@ -107,13 +132,15 @@ export const HOME_FAQS: Faq[] = [
   },
 ]
 
-export const DOGS_FAQS: Faq[] = [
+const DOGS_FAQ_ENTRIES: FaqEntry[] = [
   {
+    soloConServicios: true,
     question: "¿Qué incluye el servicio Superstar para perros?",
     answer:
       "El Superstar es el servicio premium de SanRoque, hecho 100% con la línea Hydra Groomers. Incluye un protocolo de 4 baños especializados con mascarilla nutritiva Hydra, tratamiento hidratante de cutícula, secado térmico controlado, limpieza facial, corte de uñas, limpieza de oídos y dental, y aromaterapia canina relajante.",
   },
   {
+    soloConServicios: true,
     question: "¿Qué es el Shanti Pet Spa para perros?",
     answer:
       "El Shanti Pet Spa es el servicio terapéutico de SanRoque con cosmecéutica italiana Iv San Bernard, en un entorno libre de jaulas y Fear Free. Incluye 3 baños terapéuticos minerales y ozonizados, masaje relajante muscular y anti-estrés, y limpieza facial dermoprotectora, pensado para el equilibrio físico y mental de tu perro.",
@@ -124,16 +151,19 @@ export const DOGS_FAQS: Faq[] = [
       "En esta página está el Identificador de Tipo de Manto: eliges la raza de tu perro y te muestra si su manto es corto o medio-largo, para recomendarte el servicio y la tarifa adecuados. Si tu perro es mestizo o tienes dudas, escríbenos por WhatsApp al +57 312 311 4435 y te orientamos.",
   },
   {
+    soloConServicios: true,
     question: "¿Puedo agregar OzoneGlow al baño de mi perro?",
     answer:
       "Sí. En SanRoque, OzoneGlow está disponible como complemento de cualquier baño o grooming para perros, en nuestra sede de la Calle 118 #15-45 en Bogotá. Combina vapor, ozono y cromoterapia para sumar hidratación, cuidado de piel y pelaje y un momento de relajación. Agéndalo por WhatsApp al 312 311 4435.",
   },
   {
+    soloConServicios: true,
     question: "¿Qué cosmética usan en SanRoque para bañar a los perros?",
     answer:
       "Depende del servicio. El SanRoquero usa cosmética Velox; el Rockstar combina Velox y Pelunos; el Superstar se hace 100% con la línea Hydra Groomers, y el Shanti Pet Spa con cosmecéutica italiana Iv San Bernard. Todos incluyen la limpieza facial con Hydra Extra Soft Facial Shampoo, salvo el Shanti, que usa limpieza facial dermoprotectora.",
   },
   {
+    soloConServicios: true,
     question: "¿Dónde veo las tarifas de los servicios para perros?",
     answer:
       "En esta página, en la sección Lista de Precios, están las tarifas de SanRoquero, Rockstar, Superstar y Shanti Pet Spa según el tamaño y el tipo de manto de tu perro. Si no sabes qué manto tiene, usa el Identificador de Tipo de Manto o escribe al WhatsApp de tu sede de SanRoque para que te orienten.",
@@ -147,46 +177,62 @@ export const DOGS_FAQS: Faq[] = [
     question: "¿SanRoque atiende perros grandes y gigantes?",
     answer:
       "Sí. La lista de precios de SanRoque tiene categorías para perros grandes y gigantes, tanto de manto corto como de manto medio y largo, en los cuatro servicios: SanRoquero, Rockstar, Superstar y Shanti Pet Spa. Si tienes dudas sobre la categoría de tu perro, usa el Identificador de Tipo de Manto o escríbenos por WhatsApp.",
+    sinServicios: {
+      question: "¿SanRoque atiende perros grandes y gigantes?",
+      answer:
+        "Sí. En SanRoque atendemos perros grandes y gigantes, tanto de manto corto como de manto medio o largo, en nuestras sedes de Bogotá. Si tienes dudas sobre la categoría de tu perro, usa el Identificador de Tipo de Manto de esta página o escríbenos por WhatsApp a tu sede y te orientamos.",
+    },
   },
   {
     question: "¿Qué servicio sirve si mi perro bota mucho pelo?",
     answer:
       "El SanRoquero es el cuidado esencial para la muda: incluye doble baño con cosmética Velox, secado y cepillado, que ayudan a retirar el pelo muerto, además de uñas, oídos, limpieza dental y facial. Si además quieres corte de peluquería, elige el Rockstar. No conviene rapar a un perro de doble manto: es mejor cepillarlo con frecuencia.",
+    sinServicios: {
+      question: "¿Qué hago si mi perro bota mucho pelo?",
+      answer:
+        "Cepíllalo con frecuencia según su tipo de manto: el cepillado, un buen baño y un secado completo ayudan a retirar el pelo muerto durante la muda. No conviene rapar a un perro de doble manto. Si la caída es repentina o deja zonas sin pelo, consulta al veterinario. En SanRoque te orientamos por WhatsApp.",
+    },
   },
 ]
 
-export const CATS_FAQS: Faq[] = [
+const CATS_FAQ_ENTRIES: FaqEntry[] = [
   {
     question: "¿Cómo es el grooming para gatos en SanRoque?",
     answer:
       "En SanRoque el grooming de gatos se hace con técnicas Fear Free y en un ambiente libre de jaulas, en nuestras sedes de Bogotá. Según el servicio, usamos secado silencioso de bajo estrés y un protocolo cat-friendly para que tu michi viva la visita con la mayor calma posible.",
   },
   {
+    soloConServicios: true,
     question: "¿Qué incluye el servicio Rockstar para gatos?",
     answer:
       "El Rockstar para gatos incluye doble baño con cosmética Velox, Pelunos y Hydra, secado y cepillado, corte de uñas, limpieza de oídos, limpieza dental y limpieza facial con Hydra Extra Soft Facial Shampoo. Además suma corte de peluquería felina profesional o deslanado especializado, según el estilo que necesite tu michi.",
   },
   {
+    soloConServicios: true,
     question: "¿Mi gato puede tomar el servicio OzoneGlow?",
     answer:
       "Sí. SanRoque ofrece OzoneGlow para michis, una experiencia adicional de spa que combina vapor, ozono y cromoterapia para complementar el baño o el grooming. El vapor aporta humedad y ayuda a la cosmética, el ozono hace parte del cuidado de piel y pelaje, y la cromoterapia busca relajación y calma durante la visita.",
   },
   {
+    soloConServicios: true,
     question: "¿Qué incluye el servicio Superstar para gatos?",
     answer:
       "El Superstar para gatos es el servicio premium de SanRoque, hecho 100% con productos Hydra Groomers. Incluye baño especializado con mascarilla nutritiva Hydra, tratamiento hidratante de cutícula, secado térmico silencioso de bajo estrés, limpieza facial, corte de uñas, limpieza de oídos y dental, con un protocolo cat-friendly.",
   },
   {
+    soloConServicios: true,
     question: "¿Qué es el Shanti Pet Spa para gatos?",
     answer:
       "El Shanti Pet Spa es el servicio terapéutico de SanRoque para gatos, con cosmecéutica italiana Iv San Bernard en un entorno felino libre de jaulas y Fear Free. Incluye baños terapéuticos minerales dermoprotectores con aromaterapia, técnicas de relajación felina, limpieza facial dermoprotectora suave, corte de uñas y limpieza de oídos y dental.",
   },
   {
+    soloConServicios: true,
     question: "¿Qué incluye el servicio SanRoquero para gatos?",
     answer:
       "El SanRoquero para gatos es el servicio de mantenimiento de SanRoque con cosmética Velox. Incluye doble baño (baño + enjuague / baño + enjuague), secado y cepillado, corte de uñas, limpieza de oídos, limpieza dental y limpieza facial con Hydra Extra Soft Facial Shampoo. No incluye corte de peluquería ni sesiones de desenredo.",
   },
   {
+    soloConServicios: true,
     question: "¿Dónde veo las tarifas de los servicios para gatos?",
     answer:
       "En esta página, en la sección Lista de Precios, están las tarifas de los cuatro servicios felinos de SanRoque (SanRoquero, Rockstar, Superstar y Shanti) para gatos de manto corto y de manto medio o largo. Si tienes dudas sobre el manto de tu michi, escribe al WhatsApp de tu sede en Bogotá y te ayudamos a elegir.",
@@ -195,8 +241,17 @@ export const CATS_FAQS: Faq[] = [
     question: "¿SanRoque atiende gatos de pelo largo como el persa?",
     answer:
       "Sí. El identificador de manto de la página de gatos de SanRoque incluye razas de pelo largo como el persa, el angora y el ragdoll, y la lista de precios separa manto corto y manto medio o largo. Para michis de pelo largo, el servicio Rockstar suma corte de peluquería felina o deslanado especializado según el estilo.",
+    sinServicios: {
+      question: "¿SanRoque atiende gatos de pelo largo como el persa?",
+      answer:
+        "Sí. El identificador de manto de esta página incluye razas de pelo largo como el persa, el angora y el ragdoll. Los michis de pelo largo necesitan cepillado frecuente para evitar nudos; escríbenos por WhatsApp a tu sede de SanRoque en Bogotá y te orientamos según el estado de su pelaje.",
+    },
   },
 ]
+
+export const HOME_FAQS: Faq[] = visibleFaqs(HOME_FAQ_ENTRIES)
+export const DOGS_FAQS: Faq[] = visibleFaqs(DOGS_FAQ_ENTRIES)
+export const CATS_FAQS: Faq[] = visibleFaqs(CATS_FAQ_ENTRIES)
 
 /** Servicios de una página (perros o gatos) como JSON-LD Service + catálogo. */
 export function servicesJsonLd(opts: { name: string; url: string; animal: string; services: string[] }) {
