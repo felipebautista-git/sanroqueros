@@ -9,37 +9,37 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import Image from "next/image"
 
-export function BlogTeaserSection() {
-  type Post = {
-    id?: string
-    slug: string
-    title: string
-    excerpt?: string
-    category?: string
-    date?: string
-    mainImage?: { file?: any; imageUrl?: string; alt?: string }
-  }
+export type TeaserPost = {
+  slug: string
+  title: string
+  excerpt?: string
+  category?: string
+  date?: string
+  mainImage?: { file?: any; imageUrl?: string; alt?: string }
+}
 
-  const [posts, setPosts] = useState<Post[]>([])
+// initialPosts llega del servidor para que los artículos y sus enlaces estén en el HTML
+export function BlogTeaserSection({ initialPosts = [] }: { initialPosts?: TeaserPost[] }) {
+  const [posts, setPosts] = useState<TeaserPost[]>(initialPosts)
   const [title, setTitle] = useState<string>('Blog ')
   const [highlight, setHighlight] = useState<string>('SANROQUE')
   const [description, setDescription] = useState<string>('Últimos artículos del equipo SANROQUE')
 
+  // Respaldo: solo se consulta la API si el servidor no pudo cargar los artículos
   useEffect(() => {
+    if (initialPosts.length > 0) return
     let mounted = true
     ;(async () => {
       try {
         const res = await fetch('/api/blog', { cache: 'no-store' })
         const data = res.ok ? await res.json() : []
-        if (!mounted) return
-        setPosts(Array.isArray(data) ? data : [])
+        if (mounted && Array.isArray(data)) setPosts(data)
       } catch {
-        if (!mounted) return
-        setPosts([])
+        // ignore
       }
     })()
     return () => { mounted = false }
-  }, [])
+  }, [initialPosts.length])
 
   useEffect(() => {
     let mounted = true
@@ -57,30 +57,6 @@ export function BlogTeaserSection() {
     })()
     return () => { mounted = false }
   }, [])
-
-  const upcomingPosts = [
-    {
-      title: "Guía Completa: Cómo Preparar a tu Gato para su Primera Visita al Spa",
-      category: "Consejos",
-      date: "Próximamente",
-      description: "Todo lo que necesitas saber para que la experiencia sea perfecta",
-      image: "/images/ragdoll-cat.jpg",
-    },
-    {
-      title: "Los Beneficios de la Ozonoterapia en Mascotas",
-      category: "Salud",
-      date: "Próximamente",
-      description: "Descubre cómo este tratamiento puede mejorar la salud de tu mascota",
-      image: "/images/ozone-therapy.webp",
-    },
-    {
-      title: "Productos Premium: Hydra vs Iv San Bernard",
-      category: "Productos",
-      date: "Próximamente",
-      description: "Comparativa detallada de nuestras líneas de productos estrella",
-      image: "/images/dog-bubble-bath.webp",
-    },
-  ]
 
   const hasPosts = posts.length > 0
   const [index, setIndex] = useState(0)
@@ -127,7 +103,7 @@ export function BlogTeaserSection() {
             </h2>
           </div>
           <p className="text-gray-300 text-lg max-w-3xl mx-auto">
-            {hasPosts ? description : 'Próximamente: consejos, guías y todo lo que necesitas saber sobre el cuidado de tu mascota'}
+            {description}
           </p>
         </motion.div>
 
@@ -137,12 +113,12 @@ export function BlogTeaserSection() {
               {posts.length > visible && (
                 <div className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-between">
                   <div className="pointer-events-auto pl-2">
-                    <Button variant="outline" size="icon" onClick={prev} className="rounded-full bg-white/80 hover:bg-white">
+                    <Button variant="outline" size="icon" onClick={prev} aria-label="Artículos anteriores" className="rounded-full bg-white/80 hover:bg-white">
                       <ArrowLeft className="w-5 h-5" />
                     </Button>
                   </div>
                   <div className="pointer-events-auto pr-2">
-                    <Button variant="outline" size="icon" onClick={next} className="rounded-full bg-white/80 hover:bg-white">
+                    <Button variant="outline" size="icon" onClick={next} aria-label="Artículos siguientes" className="rounded-full bg-white/80 hover:bg-white">
                       <ArrowRight className="w-5 h-5" />
                     </Button>
                   </div>
@@ -168,7 +144,7 @@ export function BlogTeaserSection() {
                           <div className="relative h-48 overflow-hidden">
                             <Image
                               src={post.mainImage?.file?.url || post.mainImage?.imageUrl || "/placeholder.svg"}
-                              alt={post.title}
+                              alt={post.mainImage?.alt || post.title}
                               fill
                               className="object-cover group-hover:scale-105 transition-transform duration-300"
                             />
@@ -182,7 +158,7 @@ export function BlogTeaserSection() {
                           <div className="p-6">
                             <div className="flex items-center gap-1 text-gray-500 text-sm mb-3">
                               <Calendar className="w-4 h-4" />
-                              <span>{post.date ? new Date(post.date).toLocaleDateString('es-ES') : ''}</span>
+                              <span>{post.date ? new Date(post.date).toLocaleDateString('es-ES', { timeZone: 'America/Bogota' }) : ''}</span>
                             </div>
 
                             <h3 className="font-heading text-xl font-bold text-gray-900 mb-3 group-hover:text-black transition-colors line-clamp-2">
@@ -207,51 +183,7 @@ export function BlogTeaserSection() {
                 </div>
               </div>
             </div>
-          ) : (
-            upcomingPosts.map((post, index) => (
-            <motion.div
-              key={post.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Card className="pt-0 bg-white border-gray-200 h-full hover:border-black transition-all duration-300 group overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={post.image || "/placeholder.svg"}
-                      alt={post.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute top-4 left-4">
-                      <Badge className="font-semibold text-black">{post.category}</Badge>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center gap-1 text-gray-500 text-sm mb-3">
-                      <Calendar className="w-4 h-4" />
-                      <span>{post.date}</span>
-                    </div>
-
-                    <h3 className="font-heading text-xl font-bold text-gray-900 mb-3 group-hover:text-black transition-colors">
-                      {post.title}
-                    </h3>
-
-                    <p className="text-gray-700 text-sm mb-4 leading-relaxed">{post.description}</p>
-
-                    <div className="flex items-center gap-2 text-gray-900 text-sm font-semibold">
-                      <span>Leer más</span>
-                      <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-            ))
-          )}
+          ) : null}
         </div>
 
         <motion.div

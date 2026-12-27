@@ -12,7 +12,7 @@ import { getPayload } from 'payload'
 type Block = { h2?: string; h3?: string; p?: string; ul?: string[]; ol?: string[] }
 
 // "**negrita** normal" -> nodos de texto Lexical
-function inline(text: string) {
+function textNodes(text: string) {
   return text
     .split(/(\*\*[^*]+\*\*)/g)
     .filter(Boolean)
@@ -28,6 +28,18 @@ function inline(text: string) {
         mode: 'normal',
         style: '',
       }
+    })
+}
+
+// Además convierte "[texto](/ruta)" o "[texto](https://...)" en enlaces
+function inline(text: string): any[] {
+  return text
+    .split(/(\[[^\]]+\]\((?:\/|https?:\/\/)[^)\s]*\))/g)
+    .filter(Boolean)
+    .flatMap((part): any[] => {
+      const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
+      if (!m) return textNodes(part)
+      return [{ ...base, version: 3, type: 'link', fields: { linkType: 'custom', url: m[2], newTab: !m[2].startsWith('/') }, children: textNodes(m[1]) }]
     })
 }
 

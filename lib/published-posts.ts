@@ -5,6 +5,7 @@ export type PostSummary = {
   slug: string
   title: string
   excerpt?: string
+  category?: string
   updatedAt?: string
   date?: string
   mainImage?: { file?: any; imageUrl?: string; alt?: string }

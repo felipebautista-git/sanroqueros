@@ -200,6 +200,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
     answer:
       "La mayoría de los perros se sienten bien con un baño cada 3 a 6 semanas. Los de pelo largo o rizado suelen necesitarlo cada 3 a 4 semanas, y los de pelo corto pueden esperar entre 6 y 8. Si tu perro tiene un problema de piel, la frecuencia la define su veterinario.",
   },
+  {
+    question: "¿Cómo preparo a mi perro para su visita a SanRoque?",
+    answer:
+      "Dale un paseo corto antes de la cita para que haga sus necesidades y llegue más tranquilo, y evita una comida abundante justo antes. Llévalo con collar o arnés y correa. Al agendar por WhatsApp en Cedritos o Santa Bárbara, cuéntanos su edad, raza, tipo de pelo, alergias y qué cosas lo asustan.",
+  },
 ]
 
 const CATS_FAQ_ENTRIES: FaqEntry[] = [
@@ -268,6 +273,11 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
     question: "¿Cómo preparo a mi gato para su visita a SanRoque?",
     answer:
       "Deja la transportadora abierta en casa varios días antes, con una manta que huela a él y premios adentro. El día de la cita, llévalo en la transportadora cerrada y cubierta con una toalla. Al agendar por WhatsApp en Cedritos o Santa Bárbara, cuéntanos su edad, su tipo de pelo y qué cosas lo asustan.",
+  },
+  {
+    question: "¿Por qué mi gato dejó de acicalarse?",
+    answer:
+      "Suele ser una señal de que algo le molesta: dolor en las articulaciones o en la boca, sobrepeso, estrés u otra enfermedad. Si notas el pelo opaco, grasoso o con nudos que antes no tenía, llévalo primero al veterinario. Mientras tanto, cepíllalo con suavidad en sesiones cortas y no lo bañes a la fuerza.",
   },
 ]
 

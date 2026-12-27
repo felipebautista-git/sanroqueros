@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-27] - SEO diario: últimos artículos del blog en el HTML de la home (reemplazan tarjetas de ejemplo que mencionaban ozonoterapia), enlaces en `upsert-post.ts`, 1 pregunta frecuente nueva en /perros y 1 en /gatos; artículo publicado sobre peluquería para poodle (ver docs/seo-diario/2026-12-27.md)
+
 ## [2026-12-26] - SEO diario: 4 preguntas frecuentes nuevas de cuidados (1 en /perros, 3 en /gatos), descripciones con las dos sedes y enlaces a guías por raza y de gatos (ver docs/seo-diario/2026-12-26.md)
 
 ## [2026-12-19] - SEO diario: BreadcrumbList en /perros, /gatos y /blog, metadatos OG de artículo (fechas y sección), pregunta frecuente de muda en /perros; artículo publicado sobre la caída de pelo en perros (ver docs/seo-diario/2026-12-19.md)

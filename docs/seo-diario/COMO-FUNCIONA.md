@@ -6,6 +6,9 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 - Listar posts (publicados y borradores): `NODE_ENV=production npx --yes tsx scripts/list-posts.ts`
 - Crear o actualizar un post desde JSON (nunca borra): `NODE_ENV=production npx --yes tsx scripts/upsert-post.ts docs/seo-diario/AAAA-MM-DD-blog.json`. Formato: ver cualquier `docs/seo-diario/*-blog.json` (bloques `p`, `h2`, `h3`, `ul`, `ol`; `published: true`; fecha `AAAA-MM-DDT17:00:00.000Z`).
 - Prueba local: `pnpm run build`, luego `PORT=3123 pnpm start` en segundo plano. Para apagarlo usa `pkill -f next-server`: `pkill -f "next start"` deja vivo el proceso hijo, el puerto queda ocupado y las pruebas siguientes leen una versión vieja.
+- Enlaces en los posts: `upsert-post.ts` convierte `[texto](/ruta)` y `[texto](https://...)` en enlaces (desde el 2026-12-27).
+- No vuelvas a publicar los JSON antiguos (hasta el 2026-12-19): nombran servicios y la versión de la base de datos ya está corregida.
+- La variable `NEXT_PUBLIC_SITE_URL` de la sesión puede apuntar a otro dominio. Solo afecta a las pruebas locales; para ver los canonical correctos, ejecuta build y start con `NEXT_PUBLIC_SITE_URL=https://www.sanroqueros.com`.
 
 ## Datos del negocio (verificados)
 - Dos sedes en Bogotá:

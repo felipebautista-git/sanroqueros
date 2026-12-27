@@ -16,13 +16,23 @@ import { ContactSection } from "@/components/contact-section"
 import { HomeFaqSection } from "@/components/home-faq-section"
 import type { Metadata } from "next"
 import { jsonLdString, localBusinessJsonLd, websiteJsonLd } from "@/lib/seo"
+import { getPublishedPosts } from "@/lib/published-posts"
 import { SHOW_SERVICES } from "@/lib/site-flags"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Solo los campos que usa la tarjeta (sin el contenido completo del artículo)
+  const posts = (await getPublishedPosts(9, 1)).map(({ slug, title, excerpt, category, date, mainImage }) => ({
+    slug,
+    title,
+    excerpt,
+    category,
+    date,
+    mainImage: { file: mainImage?.file?.url ? { url: mainImage.file.url } : undefined, imageUrl: mainImage?.imageUrl, alt: mainImage?.alt },
+  }))
   return (
   <main className="min-h-screen overflow-x-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(localBusinessJsonLd()) }} />
@@ -75,7 +85,7 @@ export default function HomePage() {
 
       <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
       <div className="bg-brand-black">
-        <BlogTeaserSection />
+        <BlogTeaserSection initialPosts={posts} />
       </div>
 
       <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>

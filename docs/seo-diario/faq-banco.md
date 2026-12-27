@@ -87,3 +87,8 @@
 | 2026-12-26 | /gatos | ¿Con qué frecuencia necesita baño un gato? |
 | 2026-12-26 | /gatos | ¿Qué hago si mi gato tiene nudos en el pelo? |
 | 2026-12-26 | /gatos | ¿Cómo preparo a mi gato para su visita a SanRoque? |
+| 2026-12-27 | /blog/peluqueria-poodle-french-poodle-corte-bano-cepillado | ¿Cada cuánto se le corta el pelo a un french poodle? |
+| 2026-12-27 | /blog/peluqueria-poodle-french-poodle-corte-bano-cepillado | ¿El poodle bota pelo? |
+| 2026-12-27 | /blog/peluqueria-poodle-french-poodle-corte-bano-cepillado | ¿Hay que arrancarle el pelo de las orejas a un poodle? |
+| 2026-12-27 | /perros | ¿Cómo preparo a mi perro para su visita a SanRoque? |
+| 2026-12-27 | /gatos | ¿Por qué mi gato dejó de acicalarse? |
