@@ -30,8 +30,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // Los borradores (published: false) no se muestran en el sitio público
   if (!post || post.published === false) notFound()
 
-  // Otros artículos publicados (más recientes), para enlazado interno
-  const related = (await getPublishedPosts(10)).filter((p) => p.slug !== slug).slice(0, 3)
+  // Otros artículos publicados, para enlazado interno: primero los de la misma categoría, luego los más recientes
+  const others = (await getPublishedPosts()).filter((p) => p.slug !== slug)
+  const related = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 3)
 
   const postUrl = `${SITE_URL}/blog/${slug}`
   const imageSrc = post.mainImage?.file?.url || post.mainImage?.imageUrl

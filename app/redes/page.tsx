@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getSiteSettings } from "@/lib/site-settings"
+import { OG_IMAGES, ogImage } from "@/lib/seo"
 import { RedesClient } from "./redes-client"
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description: "Sede Cedritos (Calle 140) y Sede Santa Bárbara (Calle 118). Cuidado boutique libre de estrés para perros y gatos.",
     locale: "es_CO",
     type: "website",
+    images: ogImage(OG_IMAGES.home, "SANROQUE, spa y peluquería para perros y gatos en Bogotá"),
   },
 }
 

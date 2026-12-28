@@ -92,3 +92,8 @@
 | 2026-12-27 | /blog/peluqueria-poodle-french-poodle-corte-bano-cepillado | ¿Hay que arrancarle el pelo de las orejas a un poodle? |
 | 2026-12-27 | /perros | ¿Cómo preparo a mi perro para su visita a SanRoque? |
 | 2026-12-27 | /gatos | ¿Por qué mi gato dejó de acicalarse? |
+| 2026-12-28 | /blog/perro-gato-perdido-bogota-que-hacer-donde-reportar | ¿Cuánto cuesta reportar una mascota perdida en Bogotá? |
+| 2026-12-28 | /blog/perro-gato-perdido-bogota-que-hacer-donde-reportar | ¿Qué hago si encuentro un perro o un gato perdido? |
+| 2026-12-28 | /blog/perro-gato-perdido-bogota-que-hacer-donde-reportar | ¿Cuánto tiempo debo buscar a mi gato perdido? |
+| 2026-12-28 | /perros | ¿Qué debe llevar la placa de identificación de mi perro? |
+| 2026-12-28 | /gatos | ¿Un gato que no sale de casa necesita identificación? |

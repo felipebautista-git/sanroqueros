@@ -205,6 +205,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
     answer:
       "Dale un paseo corto antes de la cita para que haga sus necesidades y llegue más tranquilo, y evita una comida abundante justo antes. Llévalo con collar o arnés y correa. Al agendar por WhatsApp en Cedritos o Santa Bárbara, cuéntanos su edad, raza, tipo de pelo, alergias y qué cosas lo asustan.",
   },
+  {
+    question: "¿Qué debe llevar la placa de identificación de mi perro?",
+    answer:
+      "Un teléfono al que siempre contestes y, si cabe, el nombre del perro y un segundo número. Revisa que se lea bien y que el collar quede ajustado, sobre todo antes de las noches de pólvora. El microchip es un buen complemento, pero no reemplaza la placa: necesita un lector y tus datos actualizados.",
+  },
 ]
 
 const CATS_FAQ_ENTRIES: FaqEntry[] = [
@@ -278,6 +283,11 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
     question: "¿Por qué mi gato dejó de acicalarse?",
     answer:
       "Suele ser una señal de que algo le molesta: dolor en las articulaciones o en la boca, sobrepeso, estrés u otra enfermedad. Si notas el pelo opaco, grasoso o con nudos que antes no tenía, llévalo primero al veterinario. Mientras tanto, cepíllalo con suavidad en sesiones cortas y no lo bañes a la fuerza.",
+  },
+  {
+    question: "¿Un gato que no sale de casa necesita identificación?",
+    answer:
+      "Sí. Un gato de apartamento también puede escaparse por una puerta o una ventana abierta, por ejemplo si se asusta con la pólvora. Lo ideal es un collar con cierre de seguridad y una placa con tu teléfono, además del microchip con los datos al día. El microchip lo identifica, pero no funciona como GPS.",
   },
 ]
 

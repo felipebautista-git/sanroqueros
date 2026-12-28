@@ -16,6 +16,7 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
   - **Cedritos:** Calle 140 #17A-13, WhatsApp +57 315 443 3109. Horario sin confirmar: no lo publiques.
 - Premio "Mejor Spa y Peluquería en Bogotá – 6° Premios PetIndustry 2025"; certificación Fear Free; espacios libres de jaulas.
 - Los servicios, sus contenidos y la cosmética de cada uno están en `lib/seo.ts` (preguntas frecuentes de home, /perros y /gatos). No afirmes nada de un servicio que no esté ahí o en las páginas /perros y /gatos. Ejemplos ya corregidos: el Shanti para perros no lista cepillado ni uñas; no consta que el equipo avise de anomalías en la piel; no consta servicio veterinario ni a domicilio; no sabemos qué es "GuauWash".
+- Imágenes que conviene no usar: `sede-santabarbara-dog.jpg` (letrero de otra marca, "Paws & Claws") y, con los servicios ocultos, `two-dogs-spa.webp` (letrero "Shanti Spa").
 
 ## Fuentes de datos
 - Search Console: el conector no tiene suscripción; el equipo comparte exportaciones manuales (`docs/seo-diario/gsc-*.md`).
