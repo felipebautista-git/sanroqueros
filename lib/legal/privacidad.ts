@@ -2,6 +2,7 @@ import type { LegalDoc } from "./types"
 
 // Texto literal de "Política de tratamiento de datos personales y privacidad", versión 1
 // (PDF entregado por SanRoque). No modificar sin un documento nuevo aprobado por SanRoque.
+// Única corrección autorizada (28 dic 2026): la dirección de Santa Bárbara decía «#1545» en el PDF; se publica «#15-45».
 export const PRIVACIDAD: LegalDoc = {
   title: "Política de tratamiento de datos personales y privacidad",
   intro: [
@@ -20,7 +21,7 @@ export const PRIVACIDAD: LegalDoc = {
               ["Razón social", "SanRoque Spa and Wellness for Pets S.A.S."],
               ["NIT", "901.796.292-8"],
               ["Domicilio", "Bogotá D.C., Colombia. Calle 140 #17A-13"],
-              ["Sedes", "Cedritos, Calle 140 #17A-13. Santa Bárbara, Calle 118 #1545"],
+              ["Sedes", "Cedritos, Calle 140 #17A-13. Santa Bárbara, Calle 118 #15-45"],
               ["Teléfonos", "+57 315 443 3109 y +57 312 311 4435"],
               ["Correo para datos personales", "info@sanroqueros.com"],
               ["Área encargada", "Administración, Protección de Datos Personales"],
