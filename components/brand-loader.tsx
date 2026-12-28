@@ -1,34 +1,217 @@
 "use client"
 
-// Pantalla de carga de SanRoque: el logo se llena en tres oleadas (azul, rosa y amarillo),
-// una por cada uno de los «tres baños reales», y termina limpio con un brillo. Ciclo de 3,6 s.
-// Con «reducir movimiento» activado se muestra el logo quieto.
+import { useEffect, useRef, useState } from "react"
+
+// Pantalla de carga de SanRoque: el hueso del logo en 3D (WebGL, sin librerías) gira y flota
+// mientras el agua de los «tres baños reales» sube por él en azul, rosa y amarillo; al final queda
+// limpio y brillante. Pompas de jabón 3D suben alrededor. Ciclo de 3,6 s.
+// Sin WebGL o con «reducir movimiento», se muestra el logo quieto.
 
 const LOGO = "/images/sanroque-logo-white.webp"
+const CYCLE = 3.6
 
-// Ola con relleno sólido debajo: se repite en horizontal y se desplaza para simular agua
-const wave = (color: string) =>
-  `url("data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'><path d='M0 7 Q10 0 20 7 T40 7 T60 7 T80 7 V14 H0Z' fill='${color}'/></svg>`
-  )}")`
+const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`
 
-const BATHS = [
-  { color: "#88D3EE", cls: "srl-bath-1" },
-  { color: "#FFB1BE", cls: "srl-bath-2" },
-  { color: "#FFE550", cls: "srl-bath-3" },
-]
+const FRAG = `
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime;
 
-const BUBBLES = [
-  { left: "6%", size: 10, delay: "0s", color: "#88D3EE" },
-  { left: "18%", size: 6, delay: "1.1s", color: "#FFB1BE" },
-  { left: "33%", size: 12, delay: "2.3s", color: "#FFE550" },
-  { left: "52%", size: 7, delay: "0.6s", color: "#88D3EE" },
-  { left: "68%", size: 11, delay: "1.8s", color: "#FFB1BE" },
-  { left: "83%", size: 6, delay: "2.9s", color: "#FFE550" },
-  { left: "94%", size: 9, delay: "1.4s", color: "#88D3EE" },
-]
+const vec3 BLUE = vec3(0.533, 0.827, 0.933);
+const vec3 PINK = vec3(1.0, 0.694, 0.745);
+const vec3 YELLOW = vec3(1.0, 0.898, 0.314);
+const vec3 WHITE = vec3(0.97, 0.97, 0.96);
+
+mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+
+float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5*(b-a)/k, 0.0, 1.0); return mix(b, a, h) - k*h*(1.0-h); }
+
+float capsule(vec3 p, vec3 a, vec3 b, float r){ vec3 pa = p-a, ba = b-a; float h = clamp(dot(pa,ba)/dot(ba,ba), 0.0, 1.0); return length(pa - ba*h) - r; }
+
+// Hueso: una barra y cuatro esferas en las puntas, unidas suavemente
+float bone(vec3 p){
+  float d = capsule(p, vec3(-0.52,0.0,0.0), vec3(0.52,0.0,0.0), 0.15);
+  d = smin(d, length(p - vec3( 0.62, 0.15, 0.0)) - 0.19, 0.09);
+  d = smin(d, length(p - vec3( 0.62,-0.15, 0.0)) - 0.19, 0.09);
+  d = smin(d, length(p - vec3(-0.62, 0.15, 0.0)) - 0.19, 0.09);
+  d = smin(d, length(p - vec3(-0.62,-0.15, 0.0)) - 0.19, 0.09);
+  return d;
+}
+
+vec3 toLocal(vec3 p, float t){
+  p.y -= 0.06 * sin(t * 1.7);
+  p.xz *= rot(t * 1.1);
+  p.yz *= rot(0.35 * sin(t * 0.9));
+  p.xy *= rot(0.25 + 0.15 * sin(t * 0.7));
+  return p;
+}
+
+float map(vec3 p, float t){ return bone(toLocal(p, t)); }
+
+vec3 calcNormal(vec3 p, float t){
+  vec2 e = vec2(0.0015, 0.0);
+  return normalize(vec3(map(p+e.xyy,t)-map(p-e.xyy,t), map(p+e.yxy,t)-map(p-e.yxy,t), map(p+e.yyx,t)-map(p-e.yyx,t)));
+}
+
+// Color del baño en curso: el agua sube por el hueso (altura en el mundo) con una línea de espuma
+vec3 bathColor(vec3 pos, float t, out float foam){
+  float c = mod(t, ${CYCLE.toFixed(1)});
+  float seg = floor(c / 0.9);
+  float k = fract(c / 0.9);
+  vec3 from = seg < 0.5 ? WHITE : seg < 1.5 ? BLUE : seg < 2.5 ? PINK : YELLOW;
+  vec3 to   = seg < 0.5 ? BLUE  : seg < 1.5 ? PINK : seg < 2.5 ? YELLOW : WHITE;
+  float level = mix(-0.75, 0.75, smoothstep(0.0, 0.75, k));
+  float wave = 0.035 * sin(pos.x * 9.0 + t * 6.0);
+  float under = 1.0 - smoothstep(-0.015, 0.015, pos.y - level - wave);
+  foam = (1.0 - smoothstep(0.0, 0.05, abs(pos.y - level - wave))) * step(k, 0.78);
+  return mix(from, to, under);
+}
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  float t = uTime;
+  vec3 ro = vec3(0.0, 0.0, 2.7);
+  vec3 rd = normalize(vec3(uv, -1.55));
+
+  vec3 col = vec3(0.0);
+  float alpha = 0.0;
+
+  // Hueso (raymarching)
+  float dist = 0.0; bool hit = false; vec3 pos;
+  for (int i = 0; i < 72; i++) {
+    pos = ro + rd * dist;
+    float d = map(pos, t);
+    if (d < 0.001) { hit = true; break; }
+    dist += d;
+    if (dist > 5.0) break;
+  }
+  if (hit) {
+    vec3 n = calcNormal(pos, t);
+    vec3 l = normalize(vec3(0.6, 0.8, 0.7));
+    vec3 h = normalize(l - rd);
+    float foam;
+    vec3 base = bathColor(pos, t, foam);
+    float diff = clamp(dot(n, l), 0.0, 1.0);
+    float spec = pow(clamp(dot(n, h), 0.0, 1.0), 48.0);
+    float fres = pow(1.0 - clamp(dot(n, -rd), 0.0, 1.0), 3.0);
+    float clean = smoothstep(0.80, 0.86, mod(t, ${CYCLE.toFixed(1)}) / ${CYCLE.toFixed(1)});
+    col = base * (0.28 + 0.8 * diff) + spec * (0.55 + 0.6 * clean) + fres * mix(base, vec3(1.0), 0.6) * 0.45;
+    col = mix(col, vec3(1.0), foam * 0.85);
+    alpha = 1.0;
+  }
+
+  // Pompas de jabón: esferas transparentes que suben, con borde iridiscente
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float speed = 0.22 + 0.05 * mod(fi, 3.0);
+    float yy = mod(t * speed + fi * 0.37, 2.2) - 1.1;
+    vec3 c = vec3(sin(fi * 2.4 + t * 0.6) * 0.78, yy, -0.4 + 0.5 * cos(fi * 1.7));
+    float r = 0.07 + 0.035 * mod(fi * 7.0, 3.0) / 2.0;
+    vec3 oc = ro - c;
+    float b = dot(oc, rd);
+    float q = dot(oc, oc) - r * r;
+    float disc = b * b - q;
+    if (disc > 0.0) {
+      float tt = -b - sqrt(disc);
+      if (tt > 0.0 && (!hit || tt < dist)) {
+        vec3 n = normalize(ro + rd * tt - c);
+        float rim = pow(1.0 - clamp(dot(n, -rd), 0.0, 1.0), 1.6);
+        float ang = dot(n, vec3(0.6, 0.8, 0.0)) * 3.0 + t + fi;
+        vec3 iri = mix(mix(BLUE, PINK, 0.5 + 0.5 * sin(ang)), YELLOW, 0.5 + 0.5 * sin(ang * 1.3 + 2.0));
+        float hl = pow(clamp(dot(n, normalize(vec3(-0.4, 0.7, 0.6))), 0.0, 1.0), 40.0);
+        float fade = 1.0 - smoothstep(0.45, 0.8, abs(yy));
+        float a = clamp(0.08 + rim * 0.85 + hl, 0.0, 1.0) * fade;
+        col = mix(col, iri * (0.9 + rim) + hl, a);
+        alpha = max(alpha, a);
+      }
+    }
+  }
+
+  // col ya está premultiplicado por la transparencia (se mezcla desde negro)
+  gl_FragColor = vec4(col, alpha);
+}
+`
+
+function startScene(canvas: HTMLCanvasElement, dots: (HTMLSpanElement | null)[]) {
+  const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false })
+  if (!gl) return null
+
+  const compile = (type: number, src: string) => {
+    const s = gl.createShader(type)!
+    gl.shaderSource(s, src)
+    gl.compileShader(s)
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null
+  }
+  const vs = compile(gl.VERTEX_SHADER, VERT)
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG)
+  if (!vs || !fs) return null
+  const prog = gl.createProgram()!
+  gl.attachShader(prog, vs)
+  gl.attachShader(prog, fs)
+  gl.linkProgram(prog)
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
+  gl.useProgram(prog)
+
+  const buf = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  const loc = gl.getAttribLocation(prog, "p")
+  gl.enableVertexAttribArray(loc)
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+  const uRes = gl.getUniformLocation(prog, "uRes")
+  const uTime = gl.getUniformLocation(prog, "uTime")
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+  const resize = () => {
+    const w = Math.round(canvas.clientWidth * dpr)
+    const h = Math.round(canvas.clientHeight * dpr)
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w
+      canvas.height = h
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height)
+  }
+
+  const colors = ["#88D3EE", "#FFB1BE", "#FFE550"]
+  const start = performance.now()
+  let raf = 0
+  const frame = (now: number) => {
+    resize()
+    const t = (now - start) / 1000
+    gl.uniform2f(uRes, canvas.width, canvas.height)
+    gl.uniform1f(uTime, t)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    // Las tres burbujas se encienden con cada baño
+    const c = t % CYCLE
+    dots.forEach((d, i) => {
+      if (d) d.style.backgroundColor = c >= (i + 1) * 0.9 * 0.85 && c < CYCLE * 0.95 ? colors[i] : "transparent"
+    })
+    raf = requestAnimationFrame(frame)
+  }
+  raf = requestAnimationFrame(frame)
+
+  return () => {
+    cancelAnimationFrame(raf)
+    gl.getExtension("WEBGL_lose_context")?.loseContext()
+  }
+}
 
 export default function BrandLoader() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const dotRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const [mode, setMode] = useState<"pending" | "3d" | "static">("pending")
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduce || !canvasRef.current) {
+      setMode("static")
+      return
+    }
+    const stop = startScene(canvasRef.current, dotRefs.current)
+    setMode(stop ? "3d" : "static")
+    return () => stop?.()
+  }, [])
+
   return (
     <div
       role="status"
@@ -38,127 +221,45 @@ export default function BrandLoader() {
     >
       <style>{`
         .srl-root { animation: srl-in .25s ease-out both; }
-        .srl-glow { background: radial-gradient(closest-side, rgba(136,211,238,.10), transparent 70%); }
-        .srl-logo { width: min(74vw, 340px); aspect-ratio: 2068 / 318; }
-        .srl-mask {
-          -webkit-mask: url(${LOGO}) center / contain no-repeat;
-                  mask: url(${LOGO}) center / contain no-repeat;
-        }
-        .srl-bath {
-          position: absolute; left: -40%; width: 180%; height: 125%; bottom: -8%;
-          background-repeat: repeat-x, no-repeat;
-          background-size: 80px 14px, 100% 100%;
-          background-position: 0 0, 0 13px;
-          transform: translateY(110%);
-          animation: srl-wave 1.1s linear infinite, var(--srl-rise) 3.6s cubic-bezier(.5,0,.25,1) infinite;
-        }
-        .srl-bath-1 { --srl-rise: srl-rise-1; }
-        .srl-bath-2 { --srl-rise: srl-rise-2; animation-duration: .9s, 3.6s; }
-        .srl-bath-3 { --srl-rise: srl-rise-3; animation-duration: 1.3s, 3.6s; }
-        .srl-clean { animation: srl-clean 3.6s ease-in-out infinite; }
-        .srl-shine {
-          background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%);
-          background-size: 300% 100%;
-          animation: srl-shine 3.6s ease-in-out infinite;
-        }
-        .srl-dot { animation: var(--srl-dot) 3.6s ease-in-out infinite; }
-        .srl-dot-1 { --srl-dot: srl-dot-1; }
-        .srl-dot-2 { --srl-dot: srl-dot-2; }
-        .srl-dot-3 { --srl-dot: srl-dot-3; }
-        .srl-bubble {
-          position: absolute; bottom: -10px; border-radius: 9999px; border: 1.5px solid currentColor;
-          opacity: 0; animation: srl-bubble 3.6s ease-out infinite;
-        }
+        .srl-glow { background: radial-gradient(closest-side, rgba(136,211,238,.12), transparent 72%); }
         .srl-tagline { animation: srl-tagline .8s .2s ease-out both; }
-
         @keyframes srl-in { from { opacity: 0 } to { opacity: 1 } }
-        @keyframes srl-wave { to { background-position: -80px 0, 0 13px; } }
-        @keyframes srl-rise-1 {
-          0% { transform: translateY(110%); opacity: 1 }
-          25%, 78% { transform: translateY(0); opacity: 1 }
-          88%, 100% { transform: translateY(0); opacity: 0 }
-        }
-        @keyframes srl-rise-2 {
-          0%, 25% { transform: translateY(110%); opacity: 1 }
-          50%, 78% { transform: translateY(0); opacity: 1 }
-          88%, 100% { transform: translateY(0); opacity: 0 }
-        }
-        @keyframes srl-rise-3 {
-          0%, 50% { transform: translateY(110%); opacity: 1 }
-          75%, 78% { transform: translateY(0); opacity: 1 }
-          88%, 100% { transform: translateY(0); opacity: 0 }
-        }
-        @keyframes srl-clean {
-          0%, 78% { opacity: 0 }
-          86%, 96% { opacity: 1 }
-          100% { opacity: 0 }
-        }
-        @keyframes srl-shine {
-          0%, 82% { background-position: 120% 0; opacity: 0 }
-          84% { opacity: 1 }
-          96% { background-position: -20% 0; opacity: 1 }
-          100% { background-position: -20% 0; opacity: 0 }
-        }
-        @keyframes srl-dot-1 { 0%, 20% { background: transparent } 25%, 92% { background: #88D3EE } 100% { background: transparent } }
-        @keyframes srl-dot-2 { 0%, 45% { background: transparent } 50%, 92% { background: #FFB1BE } 100% { background: transparent } }
-        @keyframes srl-dot-3 { 0%, 70% { background: transparent } 75%, 92% { background: #FFE550 } 100% { background: transparent } }
-        @keyframes srl-bubble {
-          0% { transform: translateY(0) scale(.5); opacity: 0 }
-          15% { opacity: .7 }
-          70% { opacity: .35 }
-          100% { transform: translateY(-120px) scale(1.1); opacity: 0 }
-        }
         @keyframes srl-tagline { from { opacity: 0; letter-spacing: .25em } to { opacity: .8; letter-spacing: .08em } }
-
         @media (prefers-reduced-motion: reduce) {
-          .srl-root, .srl-bath, .srl-clean, .srl-shine, .srl-dot, .srl-bubble, .srl-tagline { animation: none !important; }
-          .srl-bath, .srl-shine, .srl-bubble { display: none; }
-          .srl-clean { opacity: 1; }
+          .srl-root, .srl-tagline { animation: none !important; }
           .srl-tagline { opacity: .8; }
         }
       `}</style>
 
-      <div className="srl-glow pointer-events-none absolute h-[70vmin] w-[70vmin]" aria-hidden />
+      <div className="srl-glow pointer-events-none absolute h-[80vmin] w-[80vmin]" aria-hidden />
 
-      <div className="relative z-10 flex flex-col items-center gap-9">
-        <div className="relative srl-logo" aria-hidden>
-          {/* Pompas de jabón que suben alrededor del logo */}
-          {BUBBLES.map((b, i) => (
+      <div className="relative z-10 flex flex-col items-center">
+        <canvas
+          ref={canvasRef}
+          aria-hidden
+          className={`h-[min(64vw,280px)] w-[min(64vw,280px)] transition-opacity duration-300 ${mode === "3d" ? "opacity-100" : "opacity-0"} ${mode === "static" ? "hidden" : ""}`}
+        />
+
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={LOGO}
+          alt=""
+          aria-hidden
+          className={`object-contain ${mode === "static" ? "w-[min(74vw,340px)]" : "mt-2 w-[min(56vw,240px)]"}`}
+        />
+
+        <div className={`flex items-center gap-3 mt-7 ${mode === "static" ? "hidden" : ""}`} aria-hidden>
+          {["#88D3EE", "#FFB1BE", "#FFE550"].map((c, i) => (
             <span
-              key={i}
-              className="srl-bubble"
-              style={{ left: b.left, width: b.size, height: b.size, animationDelay: b.delay, color: b.color }}
+              key={c}
+              ref={(el) => { dotRefs.current[i] = el }}
+              className="h-2.5 w-2.5 rounded-full border transition-colors duration-300"
+              style={{ borderColor: c }}
             />
           ))}
-
-          {/* Logo apagado de fondo: la «tina» vacía */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt="" className="absolute inset-0 h-full w-full object-contain opacity-[.16]" />
-
-          {/* Tres baños: el agua de cada color sube dentro de las letras */}
-          <div className="srl-mask absolute inset-0 overflow-hidden">
-            {BATHS.map((b) => (
-              <span
-                key={b.cls}
-                className={`srl-bath ${b.cls}`}
-                style={{ backgroundImage: `${wave(b.color)}, linear-gradient(${b.color}, ${b.color})` }}
-              />
-            ))}
-          </div>
-
-          {/* Logo limpio y brillo final */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt="" className="srl-clean absolute inset-0 h-full w-full object-contain opacity-0" />
-          <div className="srl-mask srl-shine absolute inset-0" />
         </div>
 
-        <div className="flex items-center gap-3" aria-hidden>
-          <span className="srl-dot srl-dot-1 h-2.5 w-2.5 rounded-full border border-[#88D3EE]" />
-          <span className="srl-dot srl-dot-2 h-2.5 w-2.5 rounded-full border border-[#FFB1BE]" />
-          <span className="srl-dot srl-dot-3 h-2.5 w-2.5 rounded-full border border-[#FFE550]" />
-        </div>
-
-        <p className="srl-tagline moonglade text-sm text-white">Cuidamos a quienes más amas…</p>
+        <p className="srl-tagline moonglade mt-7 text-sm text-white">Cuidamos a quienes más amas…</p>
       </div>
     </div>
   )
