@@ -48,6 +48,11 @@ const useBlogData = (initialPosts: Post[]) => {
 export function BlogPageClient({ initialPosts = [] }: { initialPosts?: Post[] }) {
   const [selectedCategory, setSelectedCategory] = useState("Todos")
   const { posts, page } = useBlogData(initialPosts)
+  // Solo se muestran menciones en medios con un enlace real (no los ejemplos de la plantilla)
+  const realMentions = (page?.mentions || []).filter(
+    (m: any) => typeof m?.url === 'string' && /^https?:\/\//i.test(m.url) && !/\/\/(www\.)?example\.(com|org|net)\b/i.test(m.url)
+  )
+  const showHeroCta = Boolean(page?.hero?.ctaHref && page?.hero?.ctaLabel) && (page?.hero?.ctaHref !== '#lo-que-hablan' || realMentions.length > 0)
 
   const categories = useMemo(() => {
     const set = new Set<string>(['Todos'])
@@ -95,7 +100,7 @@ export function BlogPageClient({ initialPosts = [] }: { initialPosts?: Post[] })
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               {page?.hero?.subtitle || 'Consejos expertos, tips profesionales y las últimas novedades sobre el cuidado y bienestar de tus mascotas'}
             </p>
-            {page?.hero?.ctaHref && page?.hero?.ctaLabel && (
+            {showHeroCta && (
               <div>
                 <Link
                   href={page.hero.ctaHref}
@@ -257,6 +262,7 @@ export function BlogPageClient({ initialPosts = [] }: { initialPosts?: Post[] })
         </div>
       </section>
 
+      {realMentions.length > 0 && (
       <section id="lo-que-hablan" className="py-16 bg-gray-900">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
@@ -267,7 +273,7 @@ export function BlogPageClient({ initialPosts = [] }: { initialPosts?: Post[] })
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(page?.mentions || []).map((mention: any, index: number) => (
+            {realMentions.map((mention: any, index: number) => (
               <Card
                 key={index}
                 className="bg-black border-gray-800 group hover:shadow-lg hover:shadow-brand-pink/20 transition-all duration-300 hover:-translate-y-1"
@@ -316,6 +322,7 @@ export function BlogPageClient({ initialPosts = [] }: { initialPosts?: Post[] })
           </div>
         </div>
       </section>
+      )}
 
     </main>
   )

@@ -26,3 +26,7 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 - 404 real para artículos inexistentes (hoy devuelven 200 con noindex por `app/loading.tsx`).
 - Horario de Cedritos; mostrar las dos sedes en el pie de página y en los botones de agendar.
 - Textos de ejemplo del CMS en las tarjetas de servicios y el título duplicado "Blog SANROQUESANROQUE".
+
+## Menciones en medios ("Lo que Hablan de Nosotros", en /blog)
+- Las 3 menciones del CMS (`blog-page` → `mentions`) eran ejemplos de la plantilla con enlaces a example.com. Desde el 28 de diciembre de 2026 la sección solo muestra menciones con un enlace real, y se oculta con su botón "Ver menciones" si no hay ninguna.
+- No inventes menciones, medios, premios ni testimonios. Solo el equipo puede cargar menciones reales, con el enlace al artículo publicado.
