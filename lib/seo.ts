@@ -81,6 +81,11 @@ const HOME_FAQ_ENTRIES: FaqEntry[] = [
       "SanRoque tiene dos sedes en Bogotá: Cedritos, en la Calle 140 #17A-13, y Santa Bárbara, en la Calle 118 #15-45. La sede de la Calle 118 atiende de lunes a sábado de 8:00 a. m. a 6:00 p. m. y tiene parqueadero. Para el horario de Cedritos, escribe al WhatsApp de esa sede.",
   },
   {
+    question: "¿Qué servicios hay en cada sede de SanRoque?",
+    answer:
+      "Rockstar, Superstar y Shanti Pet Spa se ofrecen en las dos sedes de SanRoque en Bogotá, Cedritos (Calle 140 #17A-13) y Santa Bárbara (Calle 118 #15-45), al mismo precio. El Sanroquero, nuestro baño de mantenimiento, se ofrece solo en Cedritos. The Catverse, el espacio exclusivo para gatos, está en las dos sedes.",
+  },
+  {
     question: "¿Cuál es el WhatsApp de cada sede de SanRoque?",
     answer:
       "Cada sede tiene su propio WhatsApp: Cedritos (Calle 140 #17A-13) responde al +57 315 443 3109 y Santa Bárbara (Calle 118 #15-45) al +57 312 311 4435. Escribe a la sede donde quieres atender a tu mascota para agendar, consultar tarifas según tamaño y manto o resolver dudas sobre los servicios.",
@@ -135,6 +140,21 @@ const HOME_FAQ_ENTRIES: FaqEntry[] = [
 ]
 
 const DOGS_FAQ_ENTRIES: FaqEntry[] = [
+  {
+    question: "¿Qué son los tres baños reales de SanRoque?",
+    answer:
+      "Son tres procesos de baño completos e independientes: tres aplicaciones de producto, cada una con su enjuague completo. No son tres productos aplicados dentro de un único lavado. Están incluidos en Sanroquero, Rockstar, Superstar y Shanti Pet Spa, los cuatro servicios principales de SanRoque en Bogotá.",
+  },
+  {
+    question: "¿Cuánto cuesta el grooming canino en SanRoque?",
+    answer:
+      "Depende de la talla, el manto y el servicio. Para un perro mini de manto corto va desde $69.000 con el Sanroquero, que solo se ofrece en Cedritos, y desde $81.000 con el Rockstar en las dos sedes. Un mismo servicio cuesta igual en ambas sedes. La lista completa está en esta página y rige hasta el 31 de enero de 2027.",
+  },
+  {
+    question: "¿Qué diferencia hay entre Superstar y Shanti Pet Spa?",
+    answer:
+      "Ambos incluyen tres baños reales, mascarilla funcional, corte general y estilismo. Superstar usa el protocolo cosmético Hydra e incluye perfume y obsequio SanRoque. Shanti Pet Spa usa la línea Hydra Pet Spa Senses y suma cerca de 20 minutos de ozonoterapia por inmersión con cromoterapia, como experiencia de bienestar y no como tratamiento médico.",
+  },
   {
     soloConServicios: true,
     question: "¿Qué incluye el servicio Superstar para perros?",
@@ -213,6 +233,16 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
 ]
 
 const CATS_FAQ_ENTRIES: FaqEntry[] = [
+  {
+    question: "¿Qué es The Catverse de SanRoque?",
+    answer:
+      "Es el espacio de SanRoque exclusivo para gatos, separado de los perros y de la dinámica del grooming canino. Integra zona de grooming, tina, equipos para el cuidado felino y boutique, para reducir ruidos y el contacto con otras especies. Allí el michi marca el ritmo: la sesión se adapta, se pausa o se reprograma según su bienestar.",
+  },
+  {
+    question: "¿Cuánto cuesta el grooming para gatos en SanRoque?",
+    answer:
+      "Depende del manto y del servicio. Para un gato de manto corto va desde $116.000 con el Sanroquero, que solo se ofrece en Cedritos, y desde $126.000 con el Rockstar en las dos sedes. Para manto medio o largo va desde $136.000. Los precios incluyen impuestos y rigen hasta el 31 de enero de 2027.",
+  },
   {
     question: "¿Cómo es el grooming para gatos en SanRoque?",
     answer:

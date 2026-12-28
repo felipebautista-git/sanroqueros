@@ -1,6 +1,6 @@
 import { BUSINESS, CATS_FAQS, DOGS_FAQS, HOME_FAQS, SITE_URL, type Faq } from "@/lib/seo"
 import { getPublishedPosts } from "@/lib/published-posts"
-import { SHOW_SERVICES } from "@/lib/site-flags"
+import { PRICES_VALID_UNTIL } from "@/lib/services-catalog"
 
 export const dynamic = "force-dynamic"
 
@@ -22,17 +22,17 @@ export async function GET() {
 - Cedritos: Calle 140 #17A-13. WhatsApp +57 315 443 3109 (https://wa.me/573154433109).
 - Santa Bárbara (sede más nueva): Calle 118 #15-45. Lunes a sábado, 8:00 a. m. a 6:00 p. m.; con parqueadero. WhatsApp +57 312 311 4435 (https://wa.me/573123114435).
 
-${SHOW_SERVICES ? `## Servicios
+## Servicios (tres baños reales en cada servicio principal)
 
-- [Perros](${SITE_URL}/perros): SanRoquero (doble baño con cosmética Velox, secado, cepillado, uñas, oídos, limpieza dental y facial; sin corte) y Rockstar (lo mismo más corte de peluquería según raza o estilo, con Velox y Pelunos). También Superstar (hidratación con Hydra Groomers) y Shanti Pet Spa (cosmecéutica Iv San Bernard, enfoque Fear Free).
-- [Gatos](${SITE_URL}/gatos): baño, grooming y spa felino con técnicas Fear Free y sin jaulas; incluye OzoneGlow para michis.
-- OzoneGlow: experiencia adicional de spa con vapor térmico, ozono y cromoterapia, como complemento del grooming.
-` : `## Perros y gatos
-
-- [Perros](${SITE_URL}/perros): baño, grooming y peluquería canina según la raza y el tipo de manto, con certificación Fear Free y sin jaulas.
-- [Gatos](${SITE_URL}/gatos): grooming felino con técnicas Fear Free y sin jaulas.
-- Para recibir orientación sobre el cuidado de tu mascota, escribe al WhatsApp de la sede.
-`}
+- Sanroquero (solo Cedritos): baño de mantenimiento con cosmética nacional, secado y cepillado, corte higiénico, redondeado de patitas, uñas, oídos e higiene dental. Sin corte general del pelaje.
+- Rockstar (las dos sedes): baño, peluquería y estilismo, con acondicionador Hydra, corte general y obsequio SanRoque.
+- Superstar (las dos sedes): grooming premium con protocolo cosmético Hydra, mascarilla funcional, corte, estilismo y perfume.
+- Shanti Pet Spa (las dos sedes): cosmética Hydra Pet Spa Senses, ozonoterapia por inmersión (unos 20 minutos) y cromoterapia, con grooming integral. Es una experiencia de bienestar, no un tratamiento médico.
+- Programas: Superstar y Medio (2 Superstar por el valor de 1,5) y Evolución (2 Shanti Pet Spa por el valor de 1 Shanti + 1 Superstar).
+- Adicionales: Ozone Glow ($30.000), Hand Stripping ($40.000), corte de uñas individual ($20.000), deslanado profundo y peinado especializado (desde $35.000).
+- The Catverse: espacio exclusivo para gatos, separado de los perros, en las dos sedes.
+- Precios según talla y manto en [Perros](${SITE_URL}/perros#precios) y [Gatos](${SITE_URL}/gatos#precios), vigentes hasta el ${PRICES_VALID_UNTIL}. Desde $69.000 (Sanroquero, perro mini de manto corto, Cedritos) y $81.000 (Rockstar) en Santa Bárbara.
+- Condiciones: [Términos y condiciones](${SITE_URL}/terminos) y [Política de tratamiento de datos](${SITE_URL}/privacidad).
 
 ## Preguntas frecuentes generales (${SITE_URL}/#preguntas-frecuentes)
 

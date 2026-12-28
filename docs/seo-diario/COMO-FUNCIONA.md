@@ -30,3 +30,11 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 ## Menciones en medios ("Lo que Hablan de Nosotros", en /blog)
 - Las 3 menciones del CMS (`blog-page` → `mentions`) eran ejemplos de la plantilla con enlaces a example.com. Desde el 28 de diciembre de 2026 la sección solo muestra menciones con un enlace real, y se oculta con su botón "Ver menciones" si no hay ninguna.
 - No inventes menciones, medios, premios ni testimonios. Solo el equipo puede cargar menciones reales, con el enlace al artículo publicado.
+
+## Servicios, precios y textos legales (desde el 28 de diciembre de 2026)
+- **Fuente única de servicios y precios:** `lib/services-catalog.ts` (Catálogo Maestro de diciembre de 2026 y lista de precios confirmada el 28 de diciembre, vigente hasta el 31 de enero de 2027). Solo se puede nombrar, describir o citar precios de servicios con lo que está ahí. No inventes inclusiones, efectos ni precios.
+- Sanroquero se ofrece **solo en Cedritos**. Rockstar, Superstar y Shanti Pet Spa están en las dos sedes, al mismo precio. The Catverse (gatos) en las dos sedes.
+- No publiques todavía: espacio VIP, consulta veterinaria, Patichure, The Catverse Ritual, SanRoque Academy, otros planes de baños. Faltan confirmaciones del equipo.
+- Ozono, vapor y cromoterapia son experiencias de bienestar, no tratamientos médicos: no prometas efectos de salud.
+- `SHOW_SERVICES` en `lib/site-flags.ts` activa el contenido **antiguo** (desactualizado): déjalo en `false`.
+- `/terminos` (`lib/legal/terminos.ts`) y `/privacidad` (`lib/legal/privacidad.ts`) son copia literal de los PDF de SanRoque. **No los edites**, ni siquiera para corregir errores; avisa al equipo.

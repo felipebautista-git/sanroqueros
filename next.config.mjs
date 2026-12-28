@@ -27,6 +27,8 @@ const nextConfig = {
     return [
       { source: '/blog/beneficios-grooming-profesional', destination: '/perros', permanent: true },
       { source: '/blog/cuidado-basico-perros-gatos', destination: '/blog/cada-cuanto-banar-a-tu-perro', permanent: true },
+      // La política de datos vive en /privacidad (dirección que usan los términos)
+      { source: '/politica-de-privacidad', destination: '/privacidad', permanent: true },
     ]
   },
   experimental: {

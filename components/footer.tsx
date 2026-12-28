@@ -45,6 +45,9 @@ export async function Footer() {
   if (!enlacesLegales.some((l: any) => l?.url === '/terminos')) {
     enlacesLegales.push({ label: 'Términos y condiciones', url: '/terminos' })
   }
+  if (!enlacesLegales.some((l: any) => l?.url === '/privacidad' || l?.url === '/politica-de-privacidad')) {
+    enlacesLegales.push({ label: 'Política de datos', url: '/privacidad' })
+  }
   const descripcion = footer?.descripcion
   const insignia = footer?.insignia
 
