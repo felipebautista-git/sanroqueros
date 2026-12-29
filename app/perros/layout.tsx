@@ -29,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(services) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([["Inicio", "/"], ["Perros", "/perros"]])) }} />
       {children}
-      <RelatedGuides title="Guías para el cuidado de tu perro" slugs={["cada-cuanto-banar-a-tu-perro", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "polvora-mascotas-diciembre-bogota", "perro-gato-perdido-bogota-que-hacer-donde-reportar", "perro-bota-mucho-pelo-muda-cepillado", "nudos-pelo-perro-prevenir-cuando-ir-peluqueria", "peluqueria-golden-retriever-bano-cepillado-corte", "peluqueria-shih-tzu-yorkshire-cepillado-bano-corte", "peluqueria-schnauzer-corte-barba-bano", "peluqueria-poodle-french-poodle-corte-bano-cepillado"].filter((s) => SHOW_SERVICES || !s.includes("ozoneglow"))} />
+      <RelatedGuides title="Guías para el cuidado de tu perro" slugs={["cada-cuanto-banar-a-tu-perro", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "polvora-mascotas-diciembre-bogota", "perro-gato-perdido-bogota-que-hacer-donde-reportar", "perro-bota-mucho-pelo-muda-cepillado", "nudos-pelo-perro-prevenir-cuando-ir-peluqueria", "peluqueria-golden-retriever-bano-cepillado-corte", "peluqueria-shih-tzu-yorkshire-cepillado-bano-corte", "peluqueria-schnauzer-corte-barba-bano", "peluqueria-poodle-french-poodle-corte-bano-cepillado", "hand-stripping-perros-pelo-duro-que-es-razas"].filter((s) => SHOW_SERVICES || !s.includes("ozoneglow"))} />
       <FaqSection faqs={DOGS_FAQS} />
     </>
   )

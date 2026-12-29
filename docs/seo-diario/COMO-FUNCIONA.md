@@ -38,3 +38,8 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 - Ozono, vapor y cromoterapia son experiencias de bienestar, no tratamientos médicos: no prometas efectos de salud.
 - `SHOW_SERVICES` en `lib/site-flags.ts` activa el contenido **antiguo** (desactualizado): déjalo en `false`.
 - `/terminos` (`lib/legal/terminos.ts`) y `/privacidad` (`lib/legal/privacidad.ts`) son copia literal de los PDF de SanRoque. **No los edites**, ni siquiera para corregir errores; avisa al equipo.
+
+## Textos antiguos del CMS en la home (desde el 29 de diciembre de 2026)
+- `lib/cms-text.ts` cambia textos exactos del CMS que contradicen el catálogo. Si aparece otro, agrégalo ahí; no se edita el CMS.
+- Muchas secciones de la home cargan el CMS en el navegador: revísalas con Playwright, porque el HTML del servidor muestra otros textos.
+- El 1 de febrero de 2027 hay que revisar los precios citados en las preguntas frecuentes, llms.txt y el artículo de hand stripping.

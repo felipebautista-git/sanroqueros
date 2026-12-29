@@ -97,3 +97,8 @@
 | 2026-12-28 | /blog/perro-gato-perdido-bogota-que-hacer-donde-reportar | ¿Cuánto tiempo debo buscar a mi gato perdido? |
 | 2026-12-28 | /perros | ¿Qué debe llevar la placa de identificación de mi perro? |
 | 2026-12-28 | /gatos | ¿Un gato que no sale de casa necesita identificación? |
+| 2026-12-29 | /blog/hand-stripping-perros-pelo-duro-que-es-razas | ¿Se puede hacer hand stripping a un schnauzer? |
+| 2026-12-29 | /blog/hand-stripping-perros-pelo-duro-que-es-razas | ¿El hand stripping se hace antes o después del baño? |
+| 2026-12-29 | /blog/hand-stripping-perros-pelo-duro-que-es-razas | ¿Cuánto cuesta el hand stripping en SanRoque? |
+| 2026-12-29 | /perros | ¿Qué es el Hand Stripping y cuánto cuesta en SanRoque? |
+| 2026-12-29 | /gatos | ¿Puedo pedir solo el corte de uñas para mi gato? |

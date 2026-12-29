@@ -150,19 +150,19 @@ export default function PerrosPage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <div className="space-y-6 animate-fade-in">
-              <Badge className={`font-bold px-4 py-2 text-sm ${cms?.hero?.badgeTextColor === 'black' ? 'text-black bg-[#FFE550]' : ''}`}>
-                {cms?.hero?.badgeText}
+              <Badge className={`font-bold px-4 py-2 text-sm ${(cms?.hero?.badgeTextColor ?? 'black') === 'black' ? 'text-black bg-[#FFE550]' : ''}`}>
+                {cms?.hero?.badgeText || '🏆 Certificados Fear Free'}
               </Badge>
 
               <h1 className="font-heading text-3xl lg:text-5xl font-bold leading-tight text-white">
-                {cms?.hero?.titlePrefix}{" "}
+                {cms?.hero?.titlePrefix || 'Grooming para'}{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFE550] to-[#FFB1BE] animate-pulse">
-                  {cms?.hero?.highlight}
+                  {cms?.hero?.highlight || 'Woofie'}
                 </span>
               </h1>
 
               <p className="text-base text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                {cms?.hero?.subtitle}
+                {cms?.hero?.subtitle || 'Baño, peluquería y spa para perros en Bogotá, con tres baños reales, sin jaulas y con manejo Fear Free.'}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
@@ -171,7 +171,7 @@ export default function PerrosPage() {
                   className="bg-gradient-to-r from-[#FFE550] to-[#FFB1BE] hover:from-[#FFE550]/90 hover:to-[#FFB1BE]/90 text-black font-bold text-sm px-6 py-3 transform hover:scale-105 transition-all duration-300 shadow-2xl"
                   asChild
                 >
-                  <Link href={cms?.hero?.primaryCtaHref || '#servicios'}>{cms?.hero?.primaryCtaLabel}</Link>
+                  <Link href={cms?.hero?.primaryCtaHref || '#servicios'}>{cms?.hero?.primaryCtaLabel || '✨ Ver Servicios'}</Link>
                 </Button>
                 <Button
                   size="lg"
@@ -179,7 +179,7 @@ export default function PerrosPage() {
                   className="border-2 border-[#88D3EE] text-[#88D3EE] hover:bg-[#88D3EE] hover:text-black bg-transparent font-bold text-sm px-6 py-3 transform hover:scale-105 transition-all duration-300"
                   asChild
                 >
-                  <Link href={cms?.hero?.secondaryCtaHref || '#identificar-manto'}>{cms?.hero?.secondaryCtaLabel}</Link>
+                  <Link href={cms?.hero?.secondaryCtaHref || '#identificar-manto'}>{cms?.hero?.secondaryCtaLabel || '🔍 Identificar Manto'}</Link>
                 </Button>
               </div>
             </div>

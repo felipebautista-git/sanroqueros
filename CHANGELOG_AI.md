@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-29] - SEO diario: textos antiguos de la home alineados con el catálogo, H1 de /perros en el HTML del servidor, 1 pregunta frecuente nueva en /perros y 1 en /gatos; artículo publicado sobre hand stripping (ver docs/seo-diario/2026-12-29.md)
+
 ## [2026-12-28] - SEO diario: "Sigue leyendo" por categoría, imagen Open Graph en /links y /redes, 1 pregunta frecuente nueva en /perros y 1 en /gatos; artículo publicado sobre mascotas perdidas en Bogotá (ver docs/seo-diario/2026-12-28.md)
 
 ## [2026-12-27] - SEO diario: últimos artículos del blog en el HTML de la home (reemplazan tarjetas de ejemplo que mencionaban ozonoterapia), enlaces en `upsert-post.ts`, 1 pregunta frecuente nueva en /perros y 1 en /gatos; artículo publicado sobre peluquería para poodle (ver docs/seo-diario/2026-12-27.md)

@@ -168,6 +168,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
       "El Shanti Pet Spa es el servicio terapéutico de SanRoque con cosmecéutica italiana Iv San Bernard, en un entorno libre de jaulas y Fear Free. Incluye 3 baños terapéuticos minerales y ozonizados, masaje relajante muscular y anti-estrés, y limpieza facial dermoprotectora, pensado para el equilibrio físico y mental de tu perro.",
   },
   {
+    question: "¿Qué es el Hand Stripping y cuánto cuesta en SanRoque?",
+    answer:
+      "Es una técnica para perros de manto duro que retira a mano el pelo maduro, sin rasurar ni hacer un corte general. En SanRoque es un adicional de $40.000 a cualquier servicio principal, cuando la técnica es apropiada. Antes valoramos la raza, el tipo de pelo, el estado del manto y la tolerancia de tu perro.",
+  },
+  {
     question: "¿Cómo sé qué tipo de manto tiene mi perro?",
     answer:
       "En esta página está el Identificador de Tipo de Manto: eliges la raza de tu perro y te muestra si su manto es corto o medio-largo, para recomendarte el servicio y la tarifa adecuados. Si tu perro es mestizo o tienes dudas, escríbenos por WhatsApp al +57 312 311 4435 y te orientamos.",
@@ -242,6 +247,11 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
     question: "¿Cuánto cuesta el grooming para gatos en SanRoque?",
     answer:
       "Depende del manto y del servicio. Para un gato de manto corto va desde $116.000 con el Sanroquero, que solo se ofrece en Cedritos, y desde $126.000 con el Rockstar en las dos sedes. Para manto medio o largo va desde $136.000. Los precios incluyen impuestos y rigen hasta el 31 de enero de 2027.",
+  },
+  {
+    question: "¿Puedo pedir solo el corte de uñas para mi gato?",
+    answer:
+      "Sí. En SanRoque el corte de uñas individual cuesta $20.000 y puedes pedirlo sin contratar un baño completo. Si tu gato ya viene por un Sanroquero, Rockstar, Superstar o Shanti Pet Spa, el corte de uñas está incluido. Escribe al WhatsApp de tu sede en Bogotá para agendar y cuéntanos cómo reacciona cuando le tocan las patas.",
   },
   {
     question: "¿Cómo es el grooming para gatos en SanRoque?",

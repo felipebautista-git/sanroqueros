@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Play, Sparkles } from "lucide-react"
 import { SHOW_SERVICES } from "@/lib/site-flags"
+import { currentText, isCurrentTitle } from "@/lib/cms-text"
 
 type MediaRef = { url?: string }
 type Rich = any
@@ -87,12 +88,12 @@ export function SpaExperienceSection() {
   const introParas = useMemo(() => extractRichParagraphs(data?.intro), [data?.intro])
   const defaultExperiences: ExpItem[] = [
     { title: '✨ OzoneGlow Spa', image: '/images/ozone-glow-spa.jpg', description: 'Vapor + ozono + cromoterapia para potenciar la hidratación y el bienestar durante el grooming' },
-    { title: 'Baños Terapéuticos', image: '/images/dog-bubble-bath.webp', description: 'Experiencia relajante con cosmética premium y agua a temperatura ideal' },
-    { title: 'Masajes Especializados', image: '/images/dog-head-massage.webp', description: 'Técnicas profesionales para relajar músculos y reducir el estrés' },
+    { title: 'Baños Terapéuticos', image: '/images/dog-bubble-bath.webp', description: 'Experiencia relajante con productos premium' },
+    { title: 'Ozonoterapia', image: '/images/ozone-therapy.webp', description: 'Tratamientos avanzados para la salud' },
     { title: 'Ambiente Profesional', image: '/images/spa-reception.webp', description: 'Instalaciones de primera clase sin jaulas en nuestra nueva sede' },
   ]
   const experiences: ExpItem[] = (data?.experiences?.length ? data.experiences : defaultExperiences).filter(
-    (e: ExpItem) => SHOW_SERVICES || !/ozone/i.test(`${e?.title ?? ''} ${e?.description ?? ''}`)
+    (e: ExpItem) => SHOW_SERVICES || (isCurrentTitle(e?.title) && !/ozone/i.test(`${e?.title ?? ''} ${e?.description ?? ''}`))
   )
 
   return (
@@ -175,7 +176,7 @@ export function SpaExperienceSection() {
           })()}
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className={`grid gap-6 ${experiences.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-4"}`}>
           {experiences.map((experience, index) => (
             <motion.div
               key={experience.title}
@@ -189,7 +190,7 @@ export function SpaExperienceSection() {
                 <div className="relative h-48 overflow-hidden">
                   <Image
                     src={getMediaUrl(experience.image) || "/placeholder.svg"}
-                    alt={experience.title}
+                    alt={currentText(experience.title)}
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
@@ -204,9 +205,9 @@ export function SpaExperienceSection() {
                 </div>
 
                 <CardContent className="p-6">
-                  <h3 className="moonglade text-xl font-bold text-brand-black mb-2">{experience.title}</h3>
+                  <h3 className="moonglade text-xl font-bold text-brand-black mb-2">{currentText(experience.title)}</h3>
                   <div className="font-helvetica text-gray-600 text-sm space-y-2">
-                    {extractRichParagraphs(experience.description).map((t, i) => (<p key={i}>{t}</p>))}
+                    {extractRichParagraphs(experience.description).map((t, i) => (<p key={i}>{currentText(t)}</p>))}
                   </div>
                 </CardContent>
               </Card>

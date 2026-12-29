@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import { Sparkles, Heart, Shield, Home } from "lucide-react"
+import { currentText } from "@/lib/cms-text"
 
 type MediaRef = { url?: string }
 type WhatIsSpa = {
@@ -60,10 +61,10 @@ export function WhatIsSpaSection() {
     ]
   }, [data?.content])
   const benefits = data?.benefits?.length ? data.benefits : [
-    { title: 'Evaluación Completa', description: 'Revisión detallada del estado de salud y bienestar de tu mascota antes de cada tratamiento', icon: 'shield', isSpecial: false },
-    { title: 'Productos Premium', description: 'Utilizamos marcas como Iv San Bernard e Hydra para resultados excepcionales', icon: 'sparkles', isSpecial: false },
-    { title: 'Cuidado Personalizado', description: 'Cada tratamiento se adapta a las necesidades específicas de tu perro o gato', icon: 'heart', isSpecial: false },
-    { title: 'Ambiente Libre de Jaulas', description: 'Tu mascota disfruta de total libertad de movimiento durante su tratamiento, creando una experiencia relajante y sin estrés en un ambiente completamente abierto', icon: 'home', isSpecial: true },
+    { title: 'Evaluación Completa', description: 'Revisión detallada del estado de salud y bienestar.', icon: 'shield', isSpecial: false },
+    { title: 'Productos Premium', description: 'Iv San Bernard e Hydra para resultados excepcionales.', icon: 'sparkles', isSpecial: false },
+    { title: 'Cuidado Personalizado', description: 'Tratamientos adaptados a cada mascota.', icon: 'heart', isSpecial: false },
+    { title: 'Ambiente Libre de Jaulas', description: 'Experiencia relajante sin jaulas.', icon: 'home', isSpecial: true },
   ]
 
   const getMediaUrl = (m?: MediaRef | string) => {
@@ -107,7 +108,7 @@ export function WhatIsSpaSection() {
                   transition={{ delay: 0.4 + idx * 0.2, duration: 0.8 }}
                   viewport={{ once: true }}
                 >
-                  {p}
+                  {currentText(p)}
                 </motion.p>
               ))}
             </div>
@@ -148,12 +149,12 @@ export function WhatIsSpaSection() {
                       </motion.div>
                       <div className="flex-1">
                         <h3 className="moonglade text-lg font-semibold text-brand-black mb-2 flex items-center gap-2">
-                          {benefit.title}
+                          {currentText(benefit.title)}
                           {benefit.isSpecial && (
                             <span className="inline-block w-2 h-2 bg-brand-yellow rounded-full animate-pulse"></span>
                           )}
                         </h3>
-                        <p className="font-helvetica text-gray-600 text-sm leading-relaxed">{benefit.description}</p>
+                        <p className="font-helvetica text-gray-600 text-sm leading-relaxed">{currentText(benefit.description)}</p>
                       </div>
                     </div>
                   </div>
