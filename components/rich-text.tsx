@@ -160,7 +160,7 @@ function FeatureGrid({ items }: { items: { label: string; rest: LexNode[] }[] })
             <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ffe550]/15 text-sm font-bold text-[#ffe550]">
               {i + 1}
             </span>
-            <h4 className="text-base font-semibold leading-snug text-white">{it.label}</h4>
+            <p className="text-base font-semibold leading-snug text-white">{it.label}</p>
           </div>
           <p className="pl-10 text-[0.95rem] leading-relaxed text-gray-400">{renderInline(capitalizeFirst(it.rest))}</p>
         </li>

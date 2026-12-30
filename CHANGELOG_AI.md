@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2026-12-30] - SEO diario: títulos y descripciones de artículos ajustados al largo de los buscadores, encabezados sin saltos en el blog, 1 pregunta frecuente nueva en /perros y 1 en /gatos (y 1 mejorada); artículo publicado sobre gatos de pelo largo. Sitio en vivo caído por Vercel (402) durante la ronda (ver docs/seo-diario/2026-12-30.md)
+
 ## [2026-12-29] - SEO diario: textos antiguos de la home alineados con el catálogo, H1 de /perros en el HTML del servidor, 1 pregunta frecuente nueva en /perros y 1 en /gatos; artículo publicado sobre hand stripping (ver docs/seo-diario/2026-12-29.md)
 
 ## [2026-12-28] - SEO diario: "Sigue leyendo" por categoría, imagen Open Graph en /links y /redes, 1 pregunta frecuente nueva en /perros y 1 en /gatos; artículo publicado sobre mascotas perdidas en Bogotá (ver docs/seo-diario/2026-12-28.md)

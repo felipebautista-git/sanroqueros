@@ -43,3 +43,11 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 - `lib/cms-text.ts` cambia textos exactos del CMS que contradicen el catálogo. Si aparece otro, agrégalo ahí; no se edita el CMS.
 - Muchas secciones de la home cargan el CMS en el navegador: revísalas con Playwright, porque el HTML del servidor muestra otros textos.
 - El 1 de febrero de 2027 hay que revisar los precios citados en las preguntas frecuentes, llms.txt y el artículo de hand stripping.
+
+## Si el sitio en vivo no responde
+- El 30 de diciembre de 2026 respondía 402 `DEPLOYMENT_DISABLED`: Vercel deshabilitó el despliegue (cuenta, factura o límite de uso). No se arregla desde el código: avisa al equipo de inmediato.
+- Para el escaneo, usa la copia local (`pnpm run build` y `PORT=3123 pnpm start`), que lee la misma base de datos. Anota que no se comprobó en producción.
+- `sanroqueros.vercel.app` responde, pero no está confirmado que sea este proyecto: no lo uses como prueba.
+
+## Metadatos de los artículos
+- La descripción sale del `excerpt`: escríbelo de 150 caracteres o menos para que no se recorte. "| SANROQUE" solo se añade a títulos de 50 caracteres o menos.

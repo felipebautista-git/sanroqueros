@@ -173,6 +173,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
       "Es una técnica para perros de manto duro que retira a mano el pelo maduro, sin rasurar ni hacer un corte general. En SanRoque es un adicional de $40.000 a cualquier servicio principal, cuando la técnica es apropiada. Antes valoramos la raza, el tipo de pelo, el estado del manto y la tolerancia de tu perro.",
   },
   {
+    question: "¿Puedo pedir solo el corte de uñas para mi perro?",
+    answer:
+      "Sí. En SanRoque el corte de uñas individual cuesta $20.000 y no necesitas contratar un baño completo. Si tu perro viene por un Sanroquero, Rockstar, Superstar o Shanti Pet Spa, el corte de uñas ya está incluido. Escribe al WhatsApp de tu sede en Bogotá para agendar y cuéntanos si le molesta que le toquen las patas.",
+  },
+  {
     question: "¿Cómo sé qué tipo de manto tiene mi perro?",
     answer:
       "En esta página está el Identificador de Tipo de Manto: eliges la raza de tu perro y te muestra si su manto es corto o medio-largo, para recomendarte el servicio y la tarifa adecuados. Si tu perro es mestizo o tienes dudas, escríbenos por WhatsApp al +57 312 311 4435 y te orientamos.",
@@ -254,6 +259,11 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
       "Sí. En SanRoque el corte de uñas individual cuesta $20.000 y puedes pedirlo sin contratar un baño completo. Si tu gato ya viene por un Sanroquero, Rockstar, Superstar o Shanti Pet Spa, el corte de uñas está incluido. Escribe al WhatsApp de tu sede en Bogotá para agendar y cuéntanos cómo reacciona cuando le tocan las patas.",
   },
   {
+    question: "¿Cuánto cuesta el deslanado o el desenredado de un gato?",
+    answer:
+      "En SanRoque, el deslanado profundo y el peinado especializado cuestan desde $35.000 cada uno, según valoración. El deslanado retira pelo muerto y subpelo suelto; el peinado trabaja los enredos. El Superstar ya incluye una sesión de desenredado cuando el manto lo permite, y esa sesión no se cobra de nuevo. Los nudos severos se evalúan antes.",
+  },
+  {
     question: "¿Cómo es el grooming para gatos en SanRoque?",
     answer:
       "En SanRoque el grooming de gatos se hace con técnicas Fear Free y en un ambiente libre de jaulas, en nuestras sedes de Bogotá. Según el servicio, usamos secado silencioso de bajo estrés y un protocolo cat-friendly para que tu michi viva la visita con la mayor calma posible.",
@@ -301,7 +311,7 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
     sinServicios: {
       question: "¿SanRoque atiende gatos de pelo largo como el persa?",
       answer:
-        "Sí. El identificador de manto de esta página incluye razas de pelo largo como el persa, el angora y el ragdoll. Los michis de pelo largo necesitan cepillado frecuente para evitar nudos; escríbenos por WhatsApp a tu sede de SanRoque en Bogotá y te orientamos según el estado de su pelaje.",
+        "Sí. En SanRoque atendemos gatos de manto medio y largo, como el persa, el angora y el ragdoll, en The Catverse, nuestro espacio exclusivo para michis en Bogotá. Si quieres corte general del pelaje, elige Rockstar, Superstar o Shanti Pet Spa; el Sanroquero no lo incluye. Los nudos severos requieren una valoración previa.",
     },
   },
   {

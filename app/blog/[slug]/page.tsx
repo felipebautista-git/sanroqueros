@@ -193,6 +193,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   )
 }
 
+// Descripción de hasta 160 caracteres: frases completas si alcanzan, si no corta en una palabra
+function metaDescription(text: string, max = 160): string {
+  const clean = text.replace(/\s+/g, " ").trim()
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max)
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "))
+  if (sentence >= 90) return cut.slice(0, sentence + 1)
+  return `${clean.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[,;:.]$/, "")}…`
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
@@ -209,8 +219,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post || post.published === false) {
     return { title: 'Artículo no encontrado | SANROQUE', robots: { index: false, follow: true } }
   }
-  const title = `${post.title} | SANROQUE`
-  const description = post?.excerpt || 'Contenido del blog de SANROQUE'
+  // Los buscadores cortan títulos y descripciones largos: la marca solo se añade si cabe
+  const title = post.title.length <= 50 ? `${post.title} | SANROQUE` : post.title
+  const description = metaDescription(post.excerpt || 'Contenido del blog de SANROQUE')
   const og = mediaUrl(post?.mainImage)
 
   return {

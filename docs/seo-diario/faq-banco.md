@@ -102,3 +102,9 @@
 | 2026-12-29 | /blog/hand-stripping-perros-pelo-duro-que-es-razas | ¿Cuánto cuesta el hand stripping en SanRoque? |
 | 2026-12-29 | /perros | ¿Qué es el Hand Stripping y cuánto cuesta en SanRoque? |
 | 2026-12-29 | /gatos | ¿Puedo pedir solo el corte de uñas para mi gato? |
+| 2026-12-30 | /blog/gato-pelo-largo-persa-maine-coon-ragdoll-cuidado-pelo | ¿Cada cuánto hay que cepillar a un gato persa? |
+| 2026-12-30 | /blog/gato-pelo-largo-persa-maine-coon-ragdoll-cuidado-pelo | ¿Se puede rapar a un gato de pelo largo? |
+| 2026-12-30 | /blog/gato-pelo-largo-persa-maine-coon-ragdoll-cuidado-pelo | ¿Cuánto cuesta el grooming de un gato de pelo largo en SanRoque? |
+| 2026-12-30 | /perros | ¿Puedo pedir solo el corte de uñas para mi perro? |
+| 2026-12-30 | /gatos | ¿Cuánto cuesta el deslanado o el desenredado de un gato? |
+| 2026-12-30 | /gatos | ¿SanRoque atiende gatos de pelo largo como el persa? (mejorada con el catálogo) |
