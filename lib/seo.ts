@@ -125,7 +125,7 @@ const HOME_FAQ_ENTRIES: FaqEntry[] = [
   {
     question: "¿Necesito agendar cita para llevar a mi mascota?",
     answer:
-      "Te recomendamos agendar con anticipación por WhatsApp al +57 312 311 4435 para asegurar el horario que prefieras, sobre todo en temporadas de alta demanda como diciembre. Al escribir, cuéntanos la raza, el tamaño y el tipo de pelo de tu mascota para recomendarte el servicio adecuado.",
+      "Sí, te recomendamos agendar con anticipación para asegurar el horario que prefieras. Escribe al WhatsApp de la sede que te quede mejor: Cedritos, +57 315 443 3109, o Santa Bárbara, +57 312 311 4435. Cuéntanos la raza, el tamaño y el tipo de pelo de tu mascota para recomendarte el servicio adecuado.",
   },
   {
     question: "¿Qué significa que SanRoque sea Fear Free?",
@@ -180,7 +180,7 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
   {
     question: "¿Cómo sé qué tipo de manto tiene mi perro?",
     answer:
-      "En esta página está el Identificador de Tipo de Manto: eliges la raza de tu perro y te muestra si su manto es corto o medio-largo, para recomendarte el servicio y la tarifa adecuados. Si tu perro es mestizo o tienes dudas, escríbenos por WhatsApp al +57 312 311 4435 y te orientamos.",
+      "En esta página está el Identificador de Tipo de Manto: eliges la raza de tu perro y te muestra si su manto es corto o medio-largo, para recomendarte el servicio y la tarifa adecuados. Si tu perro es mestizo o tienes dudas, escribe al WhatsApp de Cedritos (+57 315 443 3109) o de Santa Bárbara (+57 312 311 4435).",
   },
   {
     soloConServicios: true,
@@ -231,6 +231,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
       "La mayoría de los perros se sienten bien con un baño cada 3 a 6 semanas. Los de pelo largo o rizado suelen necesitarlo cada 3 a 4 semanas, y los de pelo corto pueden esperar entre 6 y 8. Si tu perro tiene un problema de piel, la frecuencia la define su veterinario.",
   },
   {
+    question: "¿Qué cuidados necesita mi perro cada semana?",
+    answer:
+      "Cepillado según su manto, dientes y una revisión rápida de oídos, piel, patas y uñas. Con pelo corto suele bastar un cepillado semanal; con pelo largo o rizado conviene hacerlo a diario. Los dientes se cepillan idealmente cada día, o mínimo tres veces por semana. Si notas mal olor, heridas o enrojecimiento, consulta al veterinario.",
+  },
+  {
     question: "¿Cómo preparo a mi perro para su visita a SanRoque?",
     answer:
       "Dale un paseo corto antes de la cita para que haga sus necesidades y llegue más tranquilo, y evita una comida abundante justo antes. Llévalo con collar o arnés y correa. Al agendar por WhatsApp en Cedritos o Santa Bárbara, cuéntanos su edad, raza, tipo de pelo, alergias y qué cosas lo asustan.",
@@ -257,6 +262,11 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
     question: "¿Puedo pedir solo el corte de uñas para mi gato?",
     answer:
       "Sí. En SanRoque el corte de uñas individual cuesta $20.000 y puedes pedirlo sin contratar un baño completo. Si tu gato ya viene por un Sanroquero, Rockstar, Superstar o Shanti Pet Spa, el corte de uñas está incluido. Escribe al WhatsApp de tu sede en Bogotá para agendar y cuéntanos cómo reacciona cuando le tocan las patas.",
+  },
+  {
+    question: "¿Cada cuánto se le cortan las uñas a un gato?",
+    answer:
+      "Como referencia, cada diez días a dos semanas, aunque depende de su edad y de cuánto use el rascador. Recorta solo la punta transparente y evita la zona rosada, que duele y sangra. Si no se deja, no lo fuerces: en SanRoque puedes pedir el corte de uñas individual en The Catverse, en nuestras dos sedes de Bogotá.",
   },
   {
     question: "¿Cuánto cuesta el deslanado o el desenredado de un gato?",

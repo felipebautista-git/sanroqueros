@@ -29,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(services) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([["Inicio", "/"], ["Gatos", "/gatos"]])) }} />
       {children}
-      <RelatedGuides title="Guías para el cuidado de tu gato" slugs={["grooming-para-gatos-que-incluye", "gato-pelo-largo-persa-maine-coon-ragdoll-cuidado-pelo", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "gato-nervioso-peluqueria-bano-como-calmarlo", "bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario", "polvora-mascotas-diciembre-bogota", "perro-gato-perdido-bogota-que-hacer-donde-reportar", "navidad-mascotas-comida-adornos-peligrosos"].filter((s) => SHOW_SERVICES || !s.includes("ozoneglow"))} />
+      <RelatedGuides title="Guías para el cuidado de tu gato" slugs={["grooming-para-gatos-que-incluye", "rutina-cuidado-perros-gatos-calendario-ano", "gato-pelo-largo-persa-maine-coon-ragdoll-cuidado-pelo", "cuidados-despues-del-grooming-perro-gato", "ozoneglow-spa-vapor-ozono-cromoterapia-mascotas", "gato-nervioso-peluqueria-bano-como-calmarlo", "bolas-de-pelo-gatos-prevenir-cuando-ir-veterinario", "polvora-mascotas-diciembre-bogota", "perro-gato-perdido-bogota-que-hacer-donde-reportar", "navidad-mascotas-comida-adornos-peligrosos"].filter((s) => SHOW_SERVICES || !s.includes("ozoneglow"))} />
       <FaqSection faqs={CATS_FAQS} />
     </>
   )

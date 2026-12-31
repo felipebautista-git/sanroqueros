@@ -108,3 +108,10 @@
 | 2026-12-30 | /perros | ¿Puedo pedir solo el corte de uñas para mi perro? |
 | 2026-12-30 | /gatos | ¿Cuánto cuesta el deslanado o el desenredado de un gato? |
 | 2026-12-30 | /gatos | ¿SanRoque atiende gatos de pelo largo como el persa? (mejorada con el catálogo) |
+| 2026-12-31 | /blog/rutina-cuidado-perros-gatos-calendario-ano | ¿Qué cuidados básicos necesita un perro cada mes? |
+| 2026-12-31 | /blog/rutina-cuidado-perros-gatos-calendario-ano | ¿Un gato de apartamento también necesita una rutina de cuidado? |
+| 2026-12-31 | /blog/rutina-cuidado-perros-gatos-calendario-ano | ¿Con cuánta frecuencia debo llevar a mi mascota a SanRoque? |
+| 2026-12-31 | /perros | ¿Qué cuidados necesita mi perro cada semana? |
+| 2026-12-31 | /gatos | ¿Cada cuánto se le cortan las uñas a un gato? |
+| 2026-12-31 | / (home) | ¿Necesito agendar cita para llevar a mi mascota? (mejorada con las dos sedes) |
+| 2026-12-31 | /perros | ¿Cómo sé qué tipo de manto tiene mi perro? (mejorada con las dos sedes) |

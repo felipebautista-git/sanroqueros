@@ -46,6 +46,7 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 
 ## Si el sitio en vivo no responde
 - El 30 de diciembre de 2026 respondía 402 `DEPLOYMENT_DISABLED`: Vercel deshabilitó el despliegue (cuenta, factura o límite de uso). No se arregla desde el código: avisa al equipo de inmediato.
+- Que la web responda 200 no prueba que el último código esté publicado: el 30 de diciembre Vercel rechazó el despliegue ("Account is blocked") y siguió la versión anterior. Tras el push, revisa `gh api repos/felipebautista-git/sanroqueros/commits/<hash>/status` y busca un cambio del día en la página.
 - Para el escaneo, usa la copia local (`pnpm run build` y `PORT=3123 pnpm start`), que lee la misma base de datos. Anota que no se comprobó en producción.
 - `sanroqueros.vercel.app` responde, pero no está confirmado que sea este proyecto: no lo uses como prueba.
 
