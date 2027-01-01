@@ -115,3 +115,8 @@
 | 2026-12-31 | /gatos | ¿Cada cuánto se le cortan las uñas a un gato? |
 | 2026-12-31 | / (home) | ¿Necesito agendar cita para llevar a mi mascota? (mejorada con las dos sedes) |
 | 2026-12-31 | /perros | ¿Cómo sé qué tipo de manto tiene mi perro? (mejorada con las dos sedes) |
+| 2027-01-01 | /blog/pulgas-garrapatas-perros-gatos-como-detectarlas-que-hacer | ¿Un gato que no sale de casa puede tener pulgas? |
+| 2027-01-01 | /blog/pulgas-garrapatas-perros-gatos-como-detectarlas-que-hacer | ¿Cuánto tiempo se demora en desaparecer una infestación de pulgas? |
+| 2027-01-01 | /blog/pulgas-garrapatas-perros-gatos-como-detectarlas-que-hacer | ¿SanRoque hace baños antipulgas en Bogotá? |
+| 2027-01-01 | /perros | ¿Qué hago si mi perro tiene pulgas antes de su cita en SanRoque? |
+| 2027-01-01 | /gatos | ¿Puedo usar en mi gato un antipulgas para perros? |

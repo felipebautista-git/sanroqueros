@@ -52,3 +52,6 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 
 ## Metadatos de los artículos
 - La descripción sale del `excerpt`: escríbelo de 150 caracteres o menos para que no se recorte. "| SANROQUE" solo se añade a títulos de 50 caracteres o menos.
+- Categorías válidas de un artículo: Cuidado Básico, Grooming, Productos, Bienestar y Consejos. Con otra, `upsert-post.ts` falla y no crea nada.
+- El último párrafo se muestra como tarjeta "Agendar por WhatsApp" si menciona agendar o WhatsApp, salvo que vaya justo después de una pregunta (h3). Cierra siempre con un párrafo "Agenda…" después de la última respuesta.
+- Los artículos del 3 al 13 de diciembre de 2026 nombran las dos sedes desde el 1 de enero de 2027: se corrigieron en la base de datos, no en los JSON ni los .md antiguos. No los vuelvas a publicar.

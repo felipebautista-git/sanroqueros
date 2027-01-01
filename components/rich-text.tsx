@@ -428,8 +428,14 @@ export function RichText({ value, whatsappUrl }: { value: any; whatsappUrl?: str
   let shortAnswer: LexNode | undefined
   if (nodes[0]?.type === "paragraph" && /^\s*respuesta corta/i.test(plainText(nodes[0]))) shortAnswer = nodes.shift()
   let cta: LexNode | undefined
-  const last = nodes[nodes.length - 1]
-  if (isCta(last)) cta = nodes.pop()
+  // Un párrafo justo después de un h3 es la respuesta de una pregunta, no el cierre:
+  // en ese caso se usa el párrafo que empieza con "Agenda", si lo hay.
+  const last = nodes.length - 1
+  const isAnswer = nodes[last - 1]?.type === "heading" && nodes[last - 1]?.tag === "h3"
+  const ctaIndex = isCta(nodes[last]) && !isAnswer
+    ? last
+    : nodes.findLastIndex((x, i) => isCta(x) && /^\s*agenda\b/i.test(plainText(x)) && nodes[i - 1]?.tag !== "h3")
+  if (ctaIndex >= 0) cta = nodes.splice(ctaIndex, 1)[0]
 
   // Agrupar por h2
   const sections: Section[] = [{ blocks: [] }]

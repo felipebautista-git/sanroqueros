@@ -236,6 +236,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
       "Cepillado según su manto, dientes y una revisión rápida de oídos, piel, patas y uñas. Con pelo corto suele bastar un cepillado semanal; con pelo largo o rizado conviene hacerlo a diario. Los dientes se cepillan idealmente cada día, o mínimo tres veces por semana. Si notas mal olor, heridas o enrojecimiento, consulta al veterinario.",
   },
   {
+    question: "¿Qué hago si mi perro tiene pulgas antes de su cita en SanRoque?",
+    answer:
+      "Escribe al WhatsApp de tu sede antes de venir y cuéntanos qué viste y qué producto le aplicaste, para orientarte sobre la cita. Nuestros servicios de baño y grooming no incluyen tratamiento antiparasitario: ese producto lo indica el veterinario según peso y edad. En casa, trata a todas las mascotas y lava sus camas.",
+  },
+  {
     question: "¿Cómo preparo a mi perro para su visita a SanRoque?",
     answer:
       "Dale un paseo corto antes de la cita para que haga sus necesidades y llegue más tranquilo, y evita una comida abundante justo antes. Llévalo con collar o arnés y correa. Al agendar por WhatsApp en Cedritos o Santa Bárbara, cuéntanos su edad, raza, tipo de pelo, alergias y qué cosas lo asustan.",
@@ -333,6 +338,11 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
     question: "¿Qué hago si mi gato tiene nudos en el pelo?",
     answer:
       "No los cortes con tijeras: la piel del gato es muy delgada y es fácil herirla. Si el nudo es pequeño, sepáralo con los dedos y un peine, sin tirar. Si está pegado a la piel, le duele o hay varios, busca ayuda profesional; si ves heridas o enrojecimiento, llévalo primero al veterinario.",
+  },
+  {
+    question: "¿Puedo usar en mi gato un antipulgas para perros?",
+    answer:
+      "No. Algunos antipulgas para perros son tóxicos para los gatos, así que usa solo un producto cuya etiqueta diga que es para gatos y para su peso y edad, elegido con tu veterinario. Si ya se lo aplicaste y ves temblores, vómito, babeo excesivo o falta de coordinación, llévalo de urgencia al veterinario.",
   },
   {
     question: "¿Cómo preparo a mi gato para su visita a SanRoque?",
