@@ -236,6 +236,11 @@ const DOGS_FAQ_ENTRIES: FaqEntry[] = [
       "Cepillado según su manto, dientes y una revisión rápida de oídos, piel, patas y uñas. Con pelo corto suele bastar un cepillado semanal; con pelo largo o rizado conviene hacerlo a diario. Los dientes se cepillan idealmente cada día, o mínimo tres veces por semana. Si notas mal olor, heridas o enrojecimiento, consulta al veterinario.",
   },
   {
+    question: "¿Debo rapar a mi perro cuando hace calor en Bogotá?",
+    answer:
+      "No es recomendable. Según la ASPCA, las capas del manto protegen al perro del exceso de calor y de las quemaduras de sol; recortar el pelo largo sí es posible. Lo que más ayuda es cepillarlo con frecuencia, pasearlo antes de las 10 de la mañana o al atardecer y darle sombra y agua fresca.",
+  },
+  {
     question: "¿Qué hago si mi perro tiene pulgas antes de su cita en SanRoque?",
     answer:
       "Escribe al WhatsApp de tu sede antes de venir y cuéntanos qué viste y qué producto le aplicaste, para orientarte sobre la cita. Nuestros servicios de baño y grooming no incluyen tratamiento antiparasitario: ese producto lo indica el veterinario según peso y edad. En casa, trata a todas las mascotas y lava sus camas.",
@@ -338,6 +343,11 @@ const CATS_FAQ_ENTRIES: FaqEntry[] = [
     question: "¿Qué hago si mi gato tiene nudos en el pelo?",
     answer:
       "No los cortes con tijeras: la piel del gato es muy delgada y es fácil herirla. Si el nudo es pequeño, sepáralo con los dedos y un peine, sin tirar. Si está pegado a la piel, le duele o hay varios, busca ayuda profesional; si ves heridas o enrojecimiento, llévalo primero al veterinario.",
+  },
+  {
+    question: "¿Cómo sé si mi gato tiene demasiado calor?",
+    answer:
+      "Fíjate si está inquieto, respira rápido o jadea, babea, vomita o parece confundido. Si ves estas señales después de estar al calor, trátalo como una urgencia: pásalo a un lugar fresco, humedece su pelo con agua tibia, nunca helada, y llama al veterinario de inmediato. Para prevenir, déjale varios platos de agua y un rincón ventilado.",
   },
   {
     question: "¿Puedo usar en mi gato un antipulgas para perros?",

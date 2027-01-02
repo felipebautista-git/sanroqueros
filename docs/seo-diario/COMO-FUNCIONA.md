@@ -42,6 +42,8 @@ Notas para la sesión que hace la ronda diaria (cada día empieza sin memoria; e
 ## Textos antiguos del CMS en la home (desde el 29 de diciembre de 2026)
 - `lib/cms-text.ts` cambia textos exactos del CMS que contradicen el catálogo. Si aparece otro, agrégalo ahí; no se edita el CMS.
 - Muchas secciones de la home cargan el CMS en el navegador: revísalas con Playwright, porque el HTML del servidor muestra otros textos.
+- Desde el 2 de enero de 2027, `lib/cms-text.ts` también se aplica a "Productos & Colaboraciones" y a la galería. Para buscar restos, abre la home con Playwright y busca "terap", "salud" y "tratamiento" en el texto visible.
+- Las imágenes también pueden llevar promesas escritas: ábrelas antes de usarlas. `french-bulldog-spa.webp` se recortó por eso. `ozone-therapy.webp` dice "¿Conoces los beneficios de la Ozonoterapia?" y `dog-bubble-bath.webp` menciona Semana Santa: no las uses en artículos nuevos.
 - El 1 de febrero de 2027 hay que revisar los precios citados en las preguntas frecuentes, llms.txt y el artículo de hand stripping.
 
 ## Si el sitio en vivo no responde

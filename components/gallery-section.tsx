@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTitle, DialogClose } from "@/components/ui/dialog"
+import { currentText, isCurrentTitle } from "@/lib/cms-text"
 
 type MediaRef = { url?: string }
 type Rich = any
@@ -78,10 +79,10 @@ export function GallerySection() {
   const titleLeft = data?.title?.left ?? 'Galería de'
   const titleYellow = data?.title?.yellow ?? 'Nuestros Peluditos'
   const introParas = useMemo(() => extractRichParagraphs(data?.intro), [data?.intro])
-  const rawImages = (data?.items ?? []).map(i => ({
+  const rawImages = (data?.items ?? []).filter(i => isCurrentTitle(i.title)).map(i => ({
     src: getMediaUrl(i.image) || '/placeholder.svg',
     title: i.title,
-    description: extractRichParagraphs(i.description)[0] ?? '',
+    description: currentText(extractRichParagraphs(i.description)[0] ?? ''),
     category: i.category ?? '',
   }))
   const categories = useMemo(() => {

@@ -1,5 +1,7 @@
 # Registro de Cambios - CHANGELOG_AI
 
+## [2027-01-02] - SEO diario: retiradas promesas terapéuticas de la home (cosmética y galería) y de la imagen de dos artículos, 1 pregunta frecuente nueva en /perros y 1 en /gatos, 4 respuestas de artículos antiguos ampliadas; artículo publicado sobre el calor en Bogotá (ver docs/seo-diario/2027-01-02.md)
+
 ## [2027-01-01] - SEO diario: corregida una respuesta vacía en el FAQPage del artículo de pólvora, las dos sedes en 11 artículos antiguos, 1 pregunta frecuente nueva en /perros y 1 en /gatos; artículo publicado sobre pulgas y garrapatas (ver docs/seo-diario/2027-01-01.md)
 
 ## [2026-12-31] - SEO diario: 1 pregunta frecuente nueva en /perros y 1 en /gatos, y 2 mejoradas con el WhatsApp de las dos sedes; artículo publicado con el calendario anual de cuidado. El despliegue del 30 de diciembre había sido rechazado por Vercel (ver docs/seo-diario/2026-12-31.md)

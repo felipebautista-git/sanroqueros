@@ -110,8 +110,8 @@ export function SpaExperienceSection() {
             {titleLeft} <span className="text-brand-yellow">{titleYellow}</span>
           </h2>
           <div className="font-helvetica text-gray-600 text-lg max-w-3xl mx-auto mb-8 space-y-4">
-            {introParas.length ? introParas.map((t, i) => (<p key={i}>{t}</p>)) : (
-              <p>Un enfoque integral que combina bienestar, salud y belleza para tu mascota</p>
+            {introParas.length ? introParas.map((t, i) => (<p key={i}>{currentText(t)}</p>)) : (
+              <p>Un enfoque integral que combina bienestar, higiene y belleza para tu mascota</p>
             )}
           </div>
 

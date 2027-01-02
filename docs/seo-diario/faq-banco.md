@@ -120,3 +120,12 @@
 | 2027-01-01 | /blog/pulgas-garrapatas-perros-gatos-como-detectarlas-que-hacer | ¿SanRoque hace baños antipulgas en Bogotá? |
 | 2027-01-01 | /perros | ¿Qué hago si mi perro tiene pulgas antes de su cita en SanRoque? |
 | 2027-01-01 | /gatos | ¿Puedo usar en mi gato un antipulgas para perros? |
+| 2027-01-02 | /blog/calor-bogota-perros-gatos-golpe-de-calor-como-protegerlos | ¿A qué hora pasear a mi perro cuando hace calor en Bogotá? |
+| 2027-01-02 | /blog/calor-bogota-perros-gatos-golpe-de-calor-como-protegerlos | ¿Puedo bañar a mi perro con agua fría si tiene un golpe de calor? |
+| 2027-01-02 | /blog/calor-bogota-perros-gatos-golpe-de-calor-como-protegerlos | ¿Puedo dejar a mi perro en el carro unos minutos? |
+| 2027-01-02 | /perros | ¿Debo rapar a mi perro cuando hace calor en Bogotá? |
+| 2027-01-02 | /gatos | ¿Cómo sé si mi gato tiene demasiado calor? |
+| 2027-01-02 | /blog/cada-cuanto-cortar-unas-perro | ¿El servicio de baño de SanRoque incluye el corte de uñas? (mejorada con el catálogo) |
+| 2027-01-02 | /blog/cada-cuanto-banar-a-tu-perro | ¿El baño incluye corte de pelo? (mejorada con el catálogo) |
+| 2027-01-02 | /blog/gato-nervioso-peluqueria-bano-como-calmarlo | ¿Qué servicio de SanRoque conviene para un gato nervioso? (mejorada con The Catverse) |
+| 2027-01-02 | /blog/grooming-para-gatos-que-incluye | ¿Atienden gatos en SanRoque Bogotá? (mejorada con The Catverse) |

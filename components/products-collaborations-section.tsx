@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Sparkles, Heart } from "lucide-react"
+import { currentText } from "@/lib/cms-text"
 
 type MediaRef = { url?: string }
 type Rich = any
@@ -114,7 +115,7 @@ export function ProductsCollaborationsSection() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4">
-                    {product.badge && (<Badge className="font-semibold text-black">{product.badge}</Badge>)}
+                    {product.badge && (<Badge className="font-semibold text-black">{currentText(product.badge)}</Badge>)}
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60 text-white"></div>
                 </div>
@@ -126,7 +127,7 @@ export function ProductsCollaborationsSection() {
                   </div>
 
                   <div className="text-gray-300 mb-6 leading-relaxed space-y-3">
-                    {extractRichParagraphs(product.description).map((t, i) => (<p key={i}>{t}</p>))}
+                    {extractRichParagraphs(product.description).map((t, i) => (<p key={i}>{currentText(t)}</p>))}
                   </div>
 
                   <div className="space-y-2">
@@ -138,7 +139,7 @@ export function ProductsCollaborationsSection() {
                       {(product.benefits ?? []).map((b, idx) => (
                         <div key={idx} className="flex items-center gap-2">
                           <div className="w-2 h-2 bg-brand-yellow rounded-full"></div>
-                          <span className="text-gray-400 text-sm">{typeof b === 'string' ? b : b?.text}</span>
+                          <span className="text-gray-400 text-sm">{currentText((typeof b === 'string' ? b : b?.text) ?? '')}</span>
                         </div>
                       ))}
                     </div>

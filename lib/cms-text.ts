@@ -17,10 +17,23 @@ const REPLACEMENTS: Record<string, string> = {
   Ozonoterapia: "Ozonoterapia y Cromoterapia",
   "Tratamientos avanzados para la salud":
     "Incluidas en Shanti Pet Spa como experiencia de bienestar. No son un tratamiento médico.",
+  "Un enfoque integral que combina bienestar, salud y belleza para tu mascota.":
+    "Un enfoque integral que combina bienestar, higiene y belleza para tu mascota.",
+  // Productos & Colaboraciones
+  "Línea premium de productos para el cuidado de la piel y pelaje. Fórmulas avanzadas que proporcionan hidratación profunda y brillo natural.":
+    "Línea premium de cosmética profesional para el cuidado del manto. La elegimos según las características y necesidades de cada pelaje.",
+  "Piel saludable": "Manto acondicionado",
+  "Dermocosmética profesional italiana especializada en el cuidado de mascotas. Productos terapéuticos con resultados visibles desde la primera aplicación.":
+    "Cosmética profesional italiana especializada en el cuidado de mascotas.",
+  "Dermocosmética italiana": "Cosmética italiana",
+  Terapéutico: "Cosmética",
+  "Resultados terapéuticos": "Cuidado del manto",
+  // Galería
+  "Baño terapéutico con productos premium": "Un perro disfruta su baño en SanRoque",
 }
 
 // Servicios que no están en el catálogo vigente
-const HIDDEN_TITLES = ["Masajes Especializados"]
+const HIDDEN_TITLES = ["Masajes Especializados", "Masaje Especializado"]
 
 export const currentText = (text: string) => REPLACEMENTS[text.trim()] ?? text
 export const isCurrentTitle = (title?: string) => !HIDDEN_TITLES.includes((title ?? "").trim())
